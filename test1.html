@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест | ИИ-Ассистенты</title>
+    <!-- Подключаем общий файл стилей -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* CSS переменные */
+        :root {
+            --accent: #0070f3;
+            --border: #eaeaea;
+            --text-main: #333;
+            --text-muted: #666;
+            --correct-bg: #f0fff4;
+            --correct-border: #38a169;
+            --correct-text: #22543d;
+            --wrong-bg: #fff5f5;
+            --wrong-border: #e53e3e;
+            --wrong-text: #742a2a;
+        }
+
+        /* Общие стили */
+        .lecture-section { margin-top: 40px; margin-bottom: 40px; line-height: 1.6; }
+        
+        .definition-card {
+            background: #fdfdfd;
+            border-left: 4px solid var(--accent);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        /* --- СТИЛИ ДЛЯ ИНТЕРАКТИВНОГО ТЕСТА --- */
+        .quiz-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-card:hover {
+            box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+        }
+
+        .quiz-question {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-top: 0;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 14px 20px;
+            background: #fff;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            color: #4a5568;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            outline: none;
+        }
+
+        .quiz-option:hover:not(.disabled) {
+            border-color: var(--accent);
+            background: #f4faff;
+            transform: translateX(4px);
+        }
+
+        .quiz-option.disabled {
+            cursor: default;
+        }
+
+        /* Правильный ответ */
+        .quiz-option.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+            color: var(--correct-text);
+            font-weight: 500;
+            animation: pop 0.4s ease;
+        }
+        .quiz-option.correct::after {
+            content: '✓';
+            position: absolute;
+            right: 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--correct-border);
+        }
+
+        /* Неправильный ответ */
+        .quiz-option.wrong {
+            background: var(--wrong-bg);
+            border-color: var(--wrong-border);
+            color: var(--wrong-text);
+            animation: shake 0.4s ease;
+        }
+        .quiz-option.wrong::after {
+            content: '✗';
+            position: absolute;
+            right: 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--wrong-border);
+        }
+
+        /* Плавающая панель с результатом (Компактная таблетка по центру) */
+        .score-banner {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            border: 2px solid var(--accent);
+            border-radius: 30px;
+            padding: 12px 30px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--accent);
+            box-shadow: 0 8px 25px rgba(0, 112, 243, 0.25);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            width: max-content;
+        }
+        
+        .score-banner.completed {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+            color: var(--correct-text);
+            box-shadow: 0 8px 25px rgba(56, 161, 105, 0.3);
+        }
+
+        /* Стили для блока с ключами */
+        .keys-section {
+            margin-top: 50px;
+            padding: 25px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 1px dashed #cbd5e0;
+        }
+        
+        .keys-section h3 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: #4a5568;
+            margin-bottom: 20px;
+        }
+        
+        .keys-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .keys-list li {
+            background: #fff;
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+            color: #2d3748;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        /* Анимации */
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); box-shadow: 0 0 15px rgba(56, 161, 105, 0.3); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="index.html" class="logo">
+        <img src="Логотип.png" alt="Логотип курса" class="logo-img">
+        </a>
+        <nav>
+            <div class="nav-section">Курс лекций</div>
+            <ul>
+                <li><a href="index.html">О курсе</a></li>
+                <li><a href="lecture1.html">1. Введение в LLM</a></li>
+                <li><a href="lecture2.html">2. Промпт-инжиниринг</a></li>
+                <li><a href="lecture3.html">3. ИИ в анализе текстов</a></li>
+                <li><a href="lecture4.html">4. Визуальные и аудио-ассистенты</a></li>
+                <li><a href="lecture5.html">5. Безопасность данных</a></li>
+                <li><a href="lecture6.html">6. Автономные агенты</a></li>
+            </ul>
+            <div class="nav-section">Практика</div>
+            <ul>
+                <li><a href="task1.html">Лабораторная работа №1</a></li>
+                <li><a href="task2.html">Лабораторная работа №2</a></li>
+                <li><a href="task3.html">Лабораторная работа №3</a></li>
+                <li><a href="task4.html">Лабораторная работа №4</a></li>
+                <li><a href="task5.html">Лабораторная работа №5</a></li>
+                <li><a href="task6.html">Лабораторная работа №6</a></li>
+                <li><a href="task7.html">Лабораторная работа №7</a></li>
+                <li><a href="task8.html">Лабораторная работа №8</a></li>
+
+            </ul>
+            <div class="nav-section">Контрольные вопросы</div>
+            <ul>
+                <li><a href="test1.html" class="active">Одиночная выборка</a></li>
+                <li><a href="test2.html">Множественная выборка</a></li>
+                <li><a href="test3.html">Ввод значений</a></li>
+                <li><a href="test4.html">Упорядочивание</a></li>
+                <li><a href="test5.html">Сопоставление</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <header class="top-header">
+            <span class="breadcrumb">Контрольные вопросы / Одиночная выборка</span>
+        </header>
+
+        <article class="lecture-article" style="padding-bottom: 80px;">
+            <h1 class="main-title">Тест: Одиночная выборка.</h1>
+            
+            <div class="definition-card" style="background: #eef6ff; border-left-color: #0070f3;">
+                <strong>Инструкция:</strong> Внимательно прочитайте каждый вопрос и выберите один правильный вариант ответа. Система автоматически проверит ваш выбор. Как только вы кликните по ответу, изменить его будет нельзя. Удачи!
+            </div>
+
+            <section class="lecture-section" id="quiz-container">
+                
+                <!-- Вопрос 1 -->
+                <div class="quiz-card" data-correct="2">
+                    <h3 class="quiz-question">1. Что является главной базовой функцией большой языковой модели (LLM)?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Искать достоверную информацию в интернете через поисковые системы.</button>
+                        <button class="quiz-option" data-index="2">2. Понимать структуру языка и предсказывать следующий фрагмент текста на основе предыдущего.</button>
+                        <button class="quiz-option" data-index="3">3. Копировать сознание и эмоциональный интеллект человека.</button>
+                        <button class="quiz-option" data-index="4">4. Хранить структурированные базы данных и выдавать энциклопедические справки.</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 2 -->
+                <div class="quiz-card" data-correct="4">
+                    <h3 class="quiz-question">2. Какой механизм в архитектуре Transformer позволяет нейросети при предсказании слова «смотреть» на предыдущие слова текста и понимать их смысловые связи?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Векторное представление</button>
+                        <button class="quiz-option" data-index="2">2. Акустическая диффузия</button>
+                        <button class="quiz-option" data-index="3">3. Токенизация</button>
+                        <button class="quiz-option" data-index="4">4. Механизм внимания</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 3 -->
+                <div class="quiz-card" data-correct="3">
+                    <h3 class="quiz-question">3. На каком этапе обучения нейросети показывают тысячи примеров в формате «Вопрос - Ответ», чтобы она научилась вести диалог, а не просто продолжала текст?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Pre-training (Предварительное обучение)</button>
+                        <button class="quiz-option" data-index="2">2. RLHF (Обучение с подкреплением на основе отзывов)</button>
+                        <button class="quiz-option" data-index="3">3. Instruction Fine-Tuning (Дообучение на инструкциях)</button>
+                        <button class="quiz-option" data-index="4">4. Векторная нормализация</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 4 -->
+                <div class="quiz-card" data-correct="2">
+                    <h3 class="quiz-question">4. Выберите корректное определение термина «Галлюцинация ИИ».</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Способность ИИ находить скрытые смыслы в художественных текстах.</button>
+                        <button class="quiz-option" data-index="2">2. Явление, при котором модель генерирует ложную информацию, но подает её в крайне уверенном и логичном виде.</button>
+                        <button class="quiz-option" data-index="3">3. Процесс случайного удаления части обучающих данных при перегрузке серверов.</button>
+                        <button class="quiz-option" data-index="4">4. Создание сюрреалистичных абстрактных изображений в визуальных нейросетях.</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 5 -->
+                <div class="quiz-card" data-correct="3">
+                    <h3 class="quiz-question">5. Какие данные категорически запрещено отправлять в публичные ИИ-ассистенты с точки зрения информационной безопасности?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Исторические справки и научные статьи из открытых источников.</button>
+                        <button class="quiz-option" data-index="2">2. Фрагменты кода из открытых библиотек (Open-Source).</button>
+                        <button class="quiz-option" data-index="3">3. Персональные данные (паспорта), коммерческую тайну и закрытый код (API-ключи).</button>
+                        <button class="quiz-option" data-index="4">4. Художественные тексты, сценарии и стихи.</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 6 -->
+                <div class="quiz-card" data-correct="1">
+                    <h3 class="quiz-question">6. Из каких элементов состоит формула идеального текстового промпта ?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Роль + Контекст + Задача + Формат + Ограничения.</button>
+                        <button class="quiz-option" data-index="2">2. Объект + Окружение + Стиль + Освещение + Детализация.</button>
+                        <button class="quiz-option" data-index="3">3. Вступление + Тезис + Аргументы + Вывод.</button>
+                        <button class="quiz-option" data-index="4">4. Заголовок + Смысл + Критика + Форматирование.</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 7 -->
+                <div class="quiz-card" data-correct="2">
+                    <h3 class="quiz-question">7. Какова главная цель использования метода «Цепочка рассуждений» ?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Получить максимально короткий ответ (TL;DR) в одно предложение.</button>
+                        <button class="quiz-option" data-index="2">2. Побудить модель разбивать сложную логическую задачу на последовательные промежуточные шаги перед выдачей итогового ответа для снижения ошибок.</button>
+                        <button class="quiz-option" data-index="3">3. Заставить ИИ сгенерировать 10 разных вариантов решения одной проблемы.</button>
+                        <button class="quiz-option" data-index="4">4. Синхронизировать текстовую и визуальную нейросети в одном диалоге.</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 8 -->
+                <div class="quiz-card" data-correct="1">
+                    <h3 class="quiz-question">8. Какая проблема возникает (феномен «усреднения»), если дать нейросети недостаточно конкретизированный запрос ?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. ИИ выдаст максимально банальный, энциклопедический и стилистически нейтральный ответ.</button>
+                        <button class="quiz-option" data-index="2">2. ИИ откажется выполнять задачу из-за нехватки вводных данных.</button>
+                        <button class="quiz-option" data-index="3">3. Модель начнет задавать пользователю бесконечные уточняющие вопросы.</button>
+                        <button class="quiz-option" data-index="4">4. Нейросеть выдаст ответ на иностранном языке.</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 9 -->
+                <div class="quiz-card" data-correct="2">
+                    <h3 class="quiz-question">9. Какую функцию в промпте выполняет параметр «Роль»?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Задает жесткий лимит на количество символов в ответе.</button>
+                        <button class="quiz-option" data-index="2">2. Заставляет ИИ активировать те пласты обучающих данных, которые связаны с конкретной профессией или стилем мышления.</button>
+                        <button class="quiz-option" data-index="3">3. Обходит системные ограничения безопасности модели.</button>
+                        <button class="quiz-option" data-index="4">4. Вынуждает ИИ искать информацию исключительно в интернете в реальном времени.</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 10 -->
+                <div class="quiz-card" data-correct="2">
+                    <h3 class="quiz-question">10. В чем суть метода «Итеративный диалог» при работе с ИИ?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Постоянное создание новых чатов для каждого уточняющего вопроса.</button>
+                        <button class="quiz-option" data-index="2">2. Достижение результата путем серии последовательных уточнений, правок и дополнений в рамках одного чата, опираясь на контекст.</button>
+                        <button class="quiz-option" data-index="3">3. Одновременная отправка одного и того же запроса в разные нейросети.</button>
+                        <button class="quiz-option" data-index="4">4. Использование ИИ для автоматического общения с вашими клиентами.</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 11 -->
+                <div class="quiz-card" data-correct="3">
+                    <h3 class="quiz-question">11. Как называется современный метод суммаризации, при котором нейросеть «понимает» смысл длинного текста и переписывает его заново своими словами (без потери логики)?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Экстрактивный</button>
+                        <button class="quiz-option" data-index="2">2. Диффузионный</button>
+                        <button class="quiz-option" data-index="3">3. Абстрактивный</button>
+                        <button class="quiz-option" data-index="4">4. Семантический</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 12 -->
+                <div class="quiz-card" data-correct="1">
+                    <h3 class="quiz-question">12. Какой специфический риск наиболее вероятен при радикальном сжатии текста (суммаризации) нейросетью?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. ИИ может отбросить важные оговорки или условия, что кардинально изменит смысл оригинала (потеря нюансов).</button>
+                        <button class="quiz-option" data-index="2">2. ИИ переведет текст в формат JSON без запроса пользователя.</button>
+                        <button class="quiz-option" data-index="3">3. Модель всегда добавляет свои личные оценки и эмоции в текст.</button>
+                        <button class="quiz-option" data-index="4">4. Нейросеть автоматически опубликует результат в интернете.</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 13 -->
+                <div class="quiz-card" data-correct="2">
+                    <h3 class="quiz-question">13. Для чего в промпт-инжиниринге используется режим «Конструктивной критики» ?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Для получения похвалы от ИИ с целью преодоления «страха чистого листа».</button>
+                        <button class="quiz-option" data-index="2">2. Для принудительного перевода ИИ в режим поиска уязвимостей, слабых мест и критики вашей идеи или стратегии.</button>
+                        <button class="quiz-option" data-index="3">3. Для генерации изображений в агрессивном стиле.</button>
+                        <button class="quiz-option" data-index="4">4. Для автоматической проверки текста на грамматические ошибки.</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 14 -->
+                <div class="quiz-card" data-correct="2">
+                    <h3 class="quiz-question">14. Чем полезны LLM при структурировании данных (например, при обработке «сырой» стенограммы переговоров)?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Они способны только выделять текст жирным шрифтом для удобства чтения.</button>
+                        <button class="quiz-option" data-index="2">2. Они понимают семантическую связь слов и могут извлекать сущности, собирая их в готовые таблицы, Markdown или JSON форматы.</button>
+                        <button class="quiz-option" data-index="3">3. Они преобразуют текстовый лог в аудио-подкаст.</button>
+                        <button class="quiz-option" data-index="4">4. Они шифруют конфиденциальные данные, защищая их от взлома.</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 15 -->
+                <div class="quiz-card" data-correct="2">
+                    <h3 class="quiz-question">15. Какой фреймворк предлагается использовать в промптах для глубокого брейншторминга и пересборки процессов (Заменить, Комбинировать, Устранить и т.д.)?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. SWOT</button>
+                        <button class="quiz-option" data-index="2">2. SCAMPER</button>
+                        <button class="quiz-option" data-index="3">3. SMART</button>
+                        <button class="quiz-option" data-index="4">4. AGILE</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 16 -->
+                <div class="quiz-card" data-correct="1">
+                    <h3 class="quiz-question">16. На какой архитектуре/модели строится современная генерация изображений (Midjourney, Kandinsky)?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Диффузионные модели (постепенное «выкристаллизовывание» пикселей из визуального шума).</button>
+                        <button class="quiz-option" data-index="2">2. Трансформеры (предсказание следующего пикселя на основе предыдущего).</button>
+                        <button class="quiz-option" data-index="3">3. Классический поиск по базе стоковых фотографий с последующей склейкой (коллаж).</button>
+                        <button class="quiz-option" data-index="4">4. Экстрактивная токенизация.</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 17 -->
+                <div class="quiz-card" data-correct="2">
+                    <h3 class="quiz-question">17. Выберите правильную формулу «Анатомии идеального визуального (медиа) промпта».</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Роль + Контекст + Задача + Формат + Ограничения.</button>
+                        <button class="quiz-option" data-index="2">2. Объект + Окружение + Стиль + Освещение + Детализация.</button>
+                        <button class="quiz-option" data-index="3">3. Идея + Цвет + Камера + Действие + Итог.</button>
+                        <button class="quiz-option" data-index="4">4. Заголовок + Сеттинг + Устранение дефектов + Рендер.</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 18 -->
+                <div class="quiz-card" data-correct="3">
+                    <h3 class="quiz-question">18. Какая визуальная нейросеть из перечисленных лучше всего справляется со сложными многосоставными инструкциями и генерацией читабельного текста на картинках?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Midjourney</button>
+                        <button class="quiz-option" data-index="2">2. Kandinsky</button>
+                        <button class="quiz-option" data-index="3">3. DALL-E 3</button>
+                        <button class="quiz-option" data-index="4">4. Шедеврум</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 19 -->
+                <div class="quiz-card" data-correct="3">
+                    <h3 class="quiz-question">19. Что позволяет сделать функция локальная коррекция при работе с генеративным визуалом?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Увеличить разрешение финального изображения до 8K (масштабирование).</button>
+                        <button class="quiz-option" data-index="2">2. Сгенерировать сразу 4 новых варианта на основе текстового запроса.</button>
+                        <button class="quiz-option" data-index="3">3. Выделить конкретную область на уже сгенерированной картинке (например, руки) и перерисовать только её, не меняя остальной фон.</button>
+                        <button class="quiz-option" data-index="4">4. Превратить статичную картинку в короткое видео.</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 20 -->
+                <div class="quiz-card" data-correct="3">
+                    <h3 class="quiz-question">20. Для чего предназначены аудио-нейросети Suno AI и Udio?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Для клонирования человеческого голоса по аудио-образцу (Text-to-Speech).</button>
+                        <button class="quiz-option" data-index="2">2. Для транскрибации (перевода длинных аудиолекций в текст).</button>
+                        <button class="quiz-option" data-index="3">3. Для генерации полноценных музыкальных треков (с вокалом или фоновой музыки) по текстовому описанию жанра и настроения.</button>
+                        <button class="quiz-option" data-index="4">4. Для шумоподавления и очистки плохих аудиозаписей.</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 21 -->
+                <div class="quiz-card" data-correct="2">
+                    <h3 class="quiz-question">21. Какой риск возникает при передаче конфиденциальных данных в публичные облачные ИИ-сервисы из-за их архитектурной особенности (долгосрочного хранения логов)?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Цепная реакция ошибок автоматизации.</button>
+                        <button class="quiz-option" data-index="2">2. Утечка через веса модели (Model Memorization), когда ИИ заучивает текст и может выдать его сторонним пользователям.</button>
+                        <button class="quiz-option" data-index="3">3. Алгоритмическая галлюцинация с генерацией ложных фактов.</button>
+                        <button class="quiz-option" data-index="4">4. Несанкционированный парсинг DOM-дерева корпоративного сайта.</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 22 -->
+                <div class="quiz-card" data-correct="2">
+                    <h3 class="quiz-question">22. В чем заключается суть угрозы «непрямая промпт-инъекция»?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Использование пользователем вредоносного программного кода в диалоге с ИИ.</button>
+                        <button class="quiz-option" data-index="2">2. Размещение злоумышленником скрытых инструкций на внешних сайтах или в документах, которые ИИ поглощает при анализе, переопределяя свои правила безопасности.</button>
+                        <button class="quiz-option" data-index="3">3. Взлом физических серверов провайдера для изменения архитектуры нейросети.</button>
+                        <button class="quiz-option" data-index="4">4. Зависание системы в состоянии бесконечного цикла из-за слишком длинного промпта.</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 23 -->
+                <div class="quiz-card" data-correct="1">
+                    <h3 class="quiz-question">23. Какое действие выполняется на этапе маскировки (анонимизации) перед отправкой запроса к ИИ?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Замена реальных имен, адресов и денежных сумм в тексте на абстрактные метки (плейсхолдеры).</button>
+                        <button class="quiz-option" data-index="2">2. Шифрование всего диалога с ИИ с помощью алгоритма AES-256.</button>
+                        <button class="quiz-option" data-index="3">3. Отключение функции сохранения истории диалогов (Opt-Out) в настройках аккаунта.</button>
+                        <button class="quiz-option" data-index="4">4. Использование VPN-сервиса для скрытия своего реального IP-адреса.</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 24 -->
+                <div class="quiz-card" data-correct="3">
+                    <h3 class="quiz-question">24. Какой специфический риск возникает из-за того, что автономный ИИ-агент воспринимает поставленные задачи абсолютно буквально и не имеет «жизненного опыта»?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Отравление цепочки поставок вредоносными библиотеками (Supply Chain).</button>
+                        <button class="quiz-option" data-index="2">2. Утечка коммерческой тайны во внешние поисковые системы.</button>
+                        <button class="quiz-option" data-index="3">3. Слепое исполнение команд, при котором достижение цели происходит разрушительным путем (например, удаление нужной базы данных).</button>
+                        <button class="quiz-option" data-index="4">4. Снижение скорости генерации токенов в модели.</button>
+                    </div>
+                </div>
+
+                <!-- Вопрос 25 -->
+                <div class="quiz-card" data-correct="2">
+                    <h3 class="quiz-question">25. Какова главная цель внедрения протокола промежуточной верификации (принципа «Черновика») при проектировании ИИ-агентов?</h3>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-index="1">1. Повысить скорость работы алгоритма за счет пропуска этапа поиска информации.</button>
+                        <button class="quiz-option" data-index="2">2. Оставить за человеком-оператором право окончательной валидации действия до того, как оно будет совершено системой во внешней среде.</button>
+                        <button class="quiz-option" data-index="3">3. Автоматически отправлять черновики ответов всем клиентам для сбора обратной связи.</button>
+                        <button class="quiz-option" data-index="4">4. Заставить нейросеть обучаться на собственных ошибках в закрытом контуре.</button>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Блок с ключами к тесту -->
+            <section class="keys-section">
+                <h3>Ключи к тесту</h3>
+                <ul class="keys-list">
+                    <li><strong>1:</strong> 2</li>
+                    <li><strong>2:</strong> 4</li>
+                    <li><strong>3:</strong> 3</li>
+                    <li><strong>4:</strong> 2</li>
+                    <li><strong>5:</strong> 3</li>
+                    <li><strong>6:</strong> 1</li>
+                    <li><strong>7:</strong> 2</li>
+                    <li><strong>8:</strong> 1</li>
+                    <li><strong>9:</strong> 2</li>
+                    <li><strong>10:</strong> 2</li>
+                    <li><strong>11:</strong> 3</li>
+                    <li><strong>12:</strong> 1</li>
+                    <li><strong>13:</strong> 2</li>
+                    <li><strong>14:</strong> 2</li>
+                    <li><strong>15:</strong> 2</li>
+                    <li><strong>16:</strong> 1</li>
+                    <li><strong>17:</strong> 2</li>
+                    <li><strong>18:</strong> 3</li>
+                    <li><strong>19:</strong> 3</li>
+                    <li><strong>20:</strong> 3</li>
+                    <li><strong>21:</strong> 2</li>
+                    <li><strong>22:</strong> 2</li>
+                    <li><strong>23:</strong> 1</li>
+                    <li><strong>24:</strong> 3</li>
+                    <li><strong>25:</strong> 2</li>
+                </ul>
+            </section>
+
+        </article>
+    </main>
+
+    <!-- Плавающая панель результатов -->
+    <div id="score-banner" class="score-banner">
+        Ваш результат: 0 из 25
+    </div>
+
+    <!-- Скрипт для интерактивности теста -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const quizCards = document.querySelectorAll('.quiz-card');
+            const scoreBanner = document.getElementById('score-banner');
+            const totalQuestions = quizCards.length;
+            
+            let correctCount = 0;
+            let answeredCount = 0;
+
+            quizCards.forEach(card => {
+                const options = card.querySelectorAll('.quiz-option');
+                const correctIndex = card.getAttribute('data-correct');
+                
+                options.forEach(option => {
+                    option.addEventListener('click', function() {
+                        if (card.classList.contains('answered')) return;
+                        
+                        card.classList.add('answered');
+                        answeredCount++;
+                        
+                        options.forEach(opt => opt.classList.add('disabled'));
+                        
+                        const selectedIndex = this.getAttribute('data-index');
+                        
+                        if (selectedIndex === correctIndex) {
+                            this.classList.add('correct');
+                            correctCount++;
+                        } else {
+                            this.classList.add('wrong');
+                            const correctOption = card.querySelector(`.quiz-option[data-index="${correctIndex}"]`);
+                            if (correctOption) {
+                                correctOption.classList.add('correct');
+                            }
+                        }
+
+                        // Обновляем плавающую панель с результатом
+                        scoreBanner.textContent = `Ваш результат: ${correctCount} из ${totalQuestions}`;
+                        
+                        // Если тест завершен
+                        if (answeredCount === totalQuestions) {
+                            scoreBanner.classList.add('completed');
+                            let finalMessage = "Отличная работа!";
+                            if (correctCount < 13) finalMessage = "Стоит повторить материал!";
+                            else if (correctCount < 20) finalMessage = "Хороший результат!";
+                            
+                            scoreBanner.innerHTML = `Тест завершен: ${correctCount}/${totalQuestions} <br><span style="font-size: 0.85em; font-weight: normal;">${finalMessage}</span>`;
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

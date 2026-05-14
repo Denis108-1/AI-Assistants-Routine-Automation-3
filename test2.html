@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест | Множественная выборка</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --accent: #0070f3; --border: #eaeaea; --text-main: #333; --text-muted: #666;
+            --correct-bg: #f0fff4; --correct-border: #38a169; --correct-text: #22543d;
+            --wrong-bg: #fff5f5; --wrong-border: #e53e3e; --wrong-text: #742a2a;
+        }
+        .lecture-section { margin-top: 40px; margin-bottom: 40px; line-height: 1.6; }
+        .definition-card { background: #fdfdfd; border-left: 4px solid var(--accent); padding: 20px 25px; margin: 25px 0; border-radius: 4px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+        .quiz-card { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .quiz-question { font-size: 1.15rem; font-weight: 600; color: var(--text-main); margin-bottom: 20px; }
+        .score-banner { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); background: #fff; border: 2px solid var(--accent); border-radius: 30px; padding: 12px 30px; font-weight: bold; color: var(--accent); box-shadow: 0 8px 25px rgba(0, 112, 243, 0.25); z-index: 1000; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="index.html" class="logo">
+            <img src="Логотип.png" alt="Логотип курса" class="logo-img">
+        </a>
+        <nav>
+            <div class="nav-section">Курс лекций</div>
+            <ul>
+                <li><a href="index.html">О курсе</a></li>
+                <li><a href="lecture1.html">1. Введение в LLM</a></li>
+                <li><a href="lecture2.html">2. Промпт-инжиниринг</a></li>
+                <li><a href="lecture3.html">3. ИИ в анализе текстов</a></li>
+                <li><a href="lecture4.html">4. Визуальные и аудио-ассистенты</a></li>
+                <li><a href="lecture5.html">5. Безопасность данных</a></li>
+                <li><a href="lecture6.html">6. Автономные агенты</a></li>
+            </ul>
+            <div class="nav-section">Практика</div>
+            <ul>
+                <li><a href="task1.html">Лабораторная работа №1</a></li>
+                <li><a href="task2.html">Лабораторная работа №2</a></li>
+                <li><a href="task3.html">Лабораторная работа №3</a></li>
+                <li><a href="task4.html">Лабораторная работа №4</a></li>
+                <li><a href="task5.html">Лабораторная работа №5</a></li>
+                <li><a href="task6.html">Лабораторная работа №6</a></li>
+                <li><a href="task7.html">Лабораторная работа №7</a></li>
+                <li><a href="task8.html">Лабораторная работа №8</a></li>
+
+            </ul>
+            <div class="nav-section">Контрольные вопросы</div>
+            <ul>
+                <li><a href="test1.html">Одиночная выборка</a></li>
+                <li><a href="test2.html" class="active">Множественная выборка</a></li>
+                <li><a href="test3.html">Ввод значений</a></li>
+                <li><a href="test4.html">Упорядочивание</a></li>
+                <li><a href="test5.html">Сопоставление</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+
+    <main class="content">
+        <h1 class="main-title">Тест: Множественная выборка</h1>
+
+        <div class="quiz-section">
+            <div class="quiz-question">1. Какие утверждения верно описывают принципы работы больших языковых моделей (LLM)?</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Это математическая вероятностная модель (нейросеть).</li>
+                    <li>Она обладает человеческим сознанием и эмоциями.</li>
+                    <li>Ее базовая функция — предсказывать следующий фрагмент текста.</li>
+                    <li>Она разбивает анализируемый текст на токены.</li>
+                    <li>Она ищет готовые ответы напрямую в поисковых системах.</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">2. Какие этапы входят в полный цикл обучения нейросети?</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Pre-training (Предварительное обучение на массивах данных)</li>
+                    <li>Inpainting (Локальная коррекция)</li>
+                    <li>Instruction Fine-Tuning (Дообучение на инструкциях)</li>
+                    <li>Upscale (Масштабирование)</li>
+                    <li>RLHF (Обучение с подкреплением на основе отзывов людей)</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">3. Выберите элементы, которые обязательно входят в анатомию идеального текстового промпта:</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Роль (задание компетенции)</li>
+                    <li>Галлюцинация</li>
+                    <li>Контекст (предыстория и аудитория)</li>
+                    <li>Задача (что именно нужно сделать)</li>
+                    <li>Формат и ограничения</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">4. Какие инструменты специализируются именно на генерации музыки и звуковых эффектов?</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>ElevenLabs</li>
+                    <li>Suno AI</li>
+                    <li>Midjourney</li>
+                    <li>Udio</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">5. Из каких элементов состоит формула профессионального визуального промпта?</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Системный и скрытый промпт</li>
+                    <li>Объект и Окружение</li>
+                    <li>Стиль и Освещение</li>
+                    <li>Инъекция и Санитизация</li>
+                    <li>Детализация (качество, параметры рендера)</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">6. Какие шаги или принципы входят в технику "Цепочка рассуждений" (Chain of Thought / CoT)?</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Декомпозиция (разделение) задачи на логические этапы.</li>
+                    <li>Требование от модели мгновенно выдать финальный ответ.</li>
+                    <li>Последовательная генерация промежуточных выводов.</li>
+                    <li>Промежуточная верификация (самопроверка) модели перед итоговым ответом.</li>
+                    <li>Радикальное сжатие текста до одного предложения (TL;DR).</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">7. Какие типы архитектур ИИ-систем выделяют по уровню обработки данных и безопасности?</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Облачные (Публичные)</li>
+                    <li>Синтаксические</li>
+                    <li>Корпоративные (API)</li>
+                    <li>Локальные (on-premise)</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">8. Что категорически запрещено отправлять в публичные ИИ-ассистенты (в целях безопасности)?</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Персональные данные (паспорта, телефоны, адреса)</li>
+                    <li>Инструкции по написанию постов для соцсетей</li>
+                    <li>Финансовые отчеты и базы клиентов</li>
+                    <li>Проприетарный закрытый код ПО и API-ключи</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">9. Какие уровни суммаризации выделяют при обработке текстов через ИИ?</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>TL;DR (сжатие до одного-двух предложений)</li>
+                    <li>Промпт-инъекция</li>
+                    <li>Структурированный саммари (список тезисов)</li>
+                    <li>Исполнительное резюме (полная переработка с сохранением контекста)</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">10. Какие компоненты (помимо самой языковой модели) обычно входят в инфраструктуру полноценного программного "ИИ-ассистента"?</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Пользовательский интерфейс (чат)</li>
+                    <li>Память диалога (контекстное окно)</li>
+                    <li>Аппаратный процессор квантования</li>
+                    <li>Системные инструкции (скрытый промпт)</li>
+                    <li>Интегрированные инструменты (поисковики, калькуляторы)</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">11. Какие роли использовались в лекции как пример для метода "Совета экспертов" при ИИ-брейншторминге проекта кофейни?</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Опытный ресторатор</li>
+                    <li>Системный администратор</li>
+                    <li>Венчурный инвестор</li>
+                    <li>Клиент-интроверт</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">12. Какие этапы работы используются в итеративном цикл при создании изображений в визуальных нейросетях?</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Прототипирование (создание черновых вариантов)</li>
+                    <li>Селекция и Вариативность (Variations)</li>
+                    <li>Токенизация</li>
+                    <li>Локальная коррекция (Inpainting)</li>
+                    <li>Масштабирование (Upscale)</li>
+                </ol>
+            </div>
+
+            <!-- Добавленные вопросы на основе 6 лекции -->
+            <div class="quiz-question">13. Из каких обязательных компонентов состоит событийно-ориентированная архитектура автономного ИИ-агента?</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Триггер (Событие)</li>
+                    <li>Локальная база SQL-данных</li>
+                    <li>Аналитический модуль (само вычислительное ядро/нейросеть)</li>
+                    <li>Исполнительный модуль (механизм физического изменения среды)</li>
+                    <li>Аппаратный процессор квантования</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">14. Какие специфические категории рисков необходимо учитывать при внедрении автономных ИИ-агентов?</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Слепое исполнение команд (буквальное понимание задач без «здравого смысла»)</li>
+                    <li>Цепная реакция ошибок (эффект снежного кома)</li>
+                    <li>Потеря способности модели генерировать текст в режиме диалога</li>
+                    <li>Бесконечные циклы и перерасход бюджетов</li>
+                    <li>Аппаратный перегрев серверов провайдера</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">15. Какие фундаментальные принципы и правила применяются для безопасного проектирования и внедрения ИИ-агентов?</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Протокол промежуточной верификации (Принцип «Черновика»)</li>
+                    <li>Использование одного универсального агента с максимально широкими полномочиями</li>
+                    <li>Принцип функциональной декомпозиции (Узкая специализация агентов)</li>
+                    <li>Внедрение ограничительных контуров (запрет на самостоятельный синтез недостающих фактов)</li>
+                    <li>Передача агенту права самостоятельно принимать окончательные финансовые решения без валидации</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="quiz-key">
+            <strong>Ключ:</strong><br>
+            1-1,3,4 | 2-1,3,5 | 3-1,3,4,5 | 4-2,4 | 5-2,3,5 | 6-1,3,4 | 7-1,3,4 | 8-1,3,4 | 9-1,3,4 | 10-1,2,4,5 | 11-1,3,4 | 12-1,2,4,5 | 13-1,3,4 | 14-1,2,4 | 15-1,3,4
+        </div>
+    </main>
+</body>
+</html>

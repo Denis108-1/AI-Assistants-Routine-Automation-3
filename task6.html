@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 6 | Проектирование циклического графа автономного агента с интеграцией внешних инструментов</title>
+    <!-- Подключаем общий файл стилей -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Специфичные стили (синхронизированы с остальными страницами) */
+        .lecture-section { margin-top: 40px; margin-bottom: 40px; line-height: 1.6; }
+        .lecture-section h2 { 
+            font-size: 1.8rem; 
+            color: var(--accent, #0070f3); 
+            border-bottom: 2px solid var(--border, #eaeaea); 
+            padding-bottom: 12px; 
+            margin-bottom: 20px; 
+        }
+        
+        .part-title {
+            font-size: 1.4rem;
+            color: #2d3748;
+            margin: 35px 0 15px 0;
+            padding-left: 15px;
+            border-left: 4px solid var(--accent, #0070f3);
+        }
+        
+        .definition-card {
+            background: #fdfdfd;
+            border-left: 4px solid var(--accent, #0070f3);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .prompt-part {
+            background: #fff;
+            border: 1px solid var(--border, #eaeaea);
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        
+        .prompt-example { 
+            background: #f4faff; 
+            padding: 12px 15px; 
+            border-radius: 6px; 
+            font-size: 1rem; 
+            border-left: 3px solid #66a8ff;
+            color: #333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.5;
+        }
+
+        .raw-text-box {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px dashed #cbd5e0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            color: #4a5568;
+            margin: 10px 0;
+        }
+
+        .content-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        /* Список шагов лабораторной */
+        .practice-steps {
+            counter-reset: practice-counter;
+            list-style: none;
+            padding: 0;
+        }
+        .practice-steps > li {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+            color: var(--text-main, #333);
+        }
+        .practice-steps > li::before {
+            content: attr(value);
+            position: absolute;
+            left: 0;
+            top: -2px;
+            width: 32px;
+            height: 32px;
+            background: var(--accent, #0070f3);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 6px rgba(0, 112, 243, 0.3);
+        }
+        
+        .nested-list {
+            list-style-type: disc;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            padding-left: 20px;
+            color: #4a5568;
+        }
+        .nested-list li {
+            margin-bottom: 5px;
+        }
+
+        /* Блок для сдачи работы */
+        .submission-card {
+            background: #f2fcf4;
+            border: 1px solid #c6f6d5;
+            border-left: 6px solid #38a169;
+            padding: 25px 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+        .submission-card h3 {
+            margin-top: 0;
+            color: #276749;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .formula-badge {
+            display: inline-block;
+            background: #eef6ff;
+            color: #0070f3;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            border: 1px solid #cce3ff;
+        }
+        
+        .result-highlight {
+            background: #fffacd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="index.html" class="logo">
+            <img src="Логотип.png" alt="Логотип курса" class="logo-img">
+        </a>
+        <nav>
+            
+            <div class="nav-section">Практика</div>
+            <ul>
+                 <li><a href="index.html">← На главную</a></li>
+                <li><a href="task1.html">Лабораторная работа №1</a></li>
+                <li><a href="task2.html">Лабораторная работа №2</a></li>
+                <li><a href="task3.html">Лабораторная работа №3</a></li>
+                <li><a href="task4.html">Лабораторная работа №4</a></li>
+                <li><a href="task5.html">Лабораторная работа №5</a></li>
+                <li><a href="task6.html" class="active">Лабораторная работа №6</a></li>
+                <li><a href="task7.html">Лабораторная работа №7</a></li>
+                <li><a href="task8.html">Лабораторная работа №8</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <header class="top-header">
+            <span class="breadcrumb">Практика / Лабораторная работа №6</span>
+        </header>
+
+        <article class="lecture-article">
+            <h1 class="main-title">Лабораторная №6:<br>Проектирование циклического графа автономного агента с интеграцией внешних инструментов</h1>
+            
+            <div class="definition-card" style="background: #eef6ff; border-left-color: #0070f3;">
+                <strong>Цель работы:</strong> Спроектировать граф автономного агента (с учетом памяти, маршрутизации и циклов), а затем симулировать эту архитектуру через прямое взаимодействие с LLM.
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1000&q=80" alt="Архитектура агентов" class="content-image">
+
+            <section class="lecture-section">
+                
+                <h3 class="part-title">Часть 1. Архитектурное проектирование агента (Draw.io)</h3>
+                <ul class="practice-steps">
+                    <li value="1">
+                        <strong>Инструментарий.</strong> Откройте сервис Draw.io (app.diagrams.net) и создайте пустую схему (Blank Diagram). Мы будем строить логический граф, по которому циркулируют данные.
+                    </li>
+                    <li value="2">
+                        <strong>Инициализация (Триггер):</strong> Добавьте зеленый круг слева. Подпишите его: <span class="result-highlight">«Trigger: Входящий запрос (Задача на закупку)»</span>.
+                    </li>
+                    <li value="3">
+                        <strong>Память агента (Контекст):</strong> Справа от триггера добавьте фигуру «База данных» (цилиндр) или серый прямоугольник. Подпишите: <span class="result-highlight">«Message History (Контекст)»</span>. Проведите стрелку от Триггера к Контексту (запрос попадает в память).
+                    </li>
+                    <li value="4">
+                        <strong>Главный узел (LLM Brain):</strong> Добавьте большой фиолетовый прямоугольник. Подпишите: <span class="result-highlight">«LLM Узел (Генерация Мысли и Действия)»</span>. Проведите стрелку от Контекста к этому узлу.
+                    </li>
+                    <li value="5">
+                        <strong>Точка принятия решений (Conditional Router):</strong> Проведите стрелку от LLM-узла к желтому ромбу. Подпишите его: <span class="result-highlight">«Условие: Нужен ли вызов инструмента?»</span>.
+                    </li>
+                    <li value="6">
+                        <strong>Ветка завершения (Выход из цикла):</strong> От желтого ромба проведите стрелку <u>вниз</u>. Напишите над стрелкой «Нет, данных достаточно». В конце стрелки добавьте красный прямоугольник: <span class="result-highlight">«Финальный ответ (Отправка письма / Итог)»</span>.
+                    </li>
+                    <li value="7">
+                        <strong>Ветка инструментов (Tools Switch):</strong> От желтого ромба проведите стрелку <u>вправо</u>. Напишите над стрелкой «Да, нужен инструмент». В конце стрелки добавьте оранжевый прямоугольник: <span class="result-highlight">«Router: Какой именно инструмент?»</span>.
+                    </li>
+                    <li value="8">
+                        <strong>Блоки действий (Actions):</strong> От оранжевого роутера выведите три параллельные ветки вправо к трем синим прямоугольникам. Подпишите их:
+                        <ul class="nested-list">
+                            <li>[Action 1] search_market(item)</li>
+                            <li>[Action 2] check_budget(total)</li>
+                            <li>[Action 3] draft_email(to, text)</li>
+                        </ul>
+                    </li>
+                    <li value="9">
+                        <strong>Сбор результатов (Observation):</strong> От всех трех синих прямоугольников проведите стрелки, сходящиеся в один серый блок. Подпишите его: <span class="result-highlight">«Сбор ответа API (Observation)»</span>.
+                    </li>
+                    <li value="10">
+                        <strong>Замыкание цикла (The ReAct Loop):</strong> Это самый важный шаг. Проведите длинную возвратную стрелку от блока «Сбор ответа API (Observation)» <u>обратно</u> в блок из Шага 3 — «Message History (Контекст)». Подпишите стрелку: <span class="result-highlight">«Добавление результата в историю»</span>.
+                    </li>
+                    <li value="11">
+                        <strong>Проверка графа:</strong> Убедитесь в логике: запрос попадает в память -> LLM думает -> если нужен инструмент, вызывает его -> результат возвращается в память -> LLM снова думает с новыми данными -> если данных хватает, выдает Финальный ответ.
+                    </li>
+                    <li value="12">
+                        <strong>Экспорт:</strong> Экспортируйте схему (File -> Export as -> PNG) для вставки в отчет.
+                    </li>
+                </ul>
+
+                <h3 class="part-title">Часть 2. Текстовая симуляция спроектированной схемы</h3>
+                <ul class="practice-steps">
+                    <li value="13">
+                        <strong>Подготовка.</strong> Откройте любую LLM (ChatGPT, Claude, GigaChat, YandexGPT) и создайте новый диалог. Сейчас мы будем вручную прогонять данные по циклу, который вы только что нарисовали.
+                    </li>
+                    <li value="14">
+                        <strong>Настройка мозга.</strong> Задайте системный промпт (это настройка блока "LLM Brain" из Шага 4):
+                        <div class="prompt-part">
+                            <span class="formula-badge">Системный промпт</span>
+                            <div class="prompt-example">Ты — автономный агент. Твой алгоритм: 1. Мысль (анализ задачи). 2. Действие (выбор инструмента). 3. Наблюдение (жди данных от меня). Инструменты: search_market, check_budget, draft_email. Не выдавай финальный ответ сразу!</div>
+                        </div>
+                    </li>
+                    <li value="15">
+                        <strong>Запуск триггера.</strong> Отправьте агенту задачу (Триггер из Шага 2):
+                        <div class="raw-text-box">
+                            «Найди, где купить 50 мониторов Dell UltraSharp, сравни цены в 2 магазинах и проверь, хватит ли у нас бюджета в 1 500 000 руб.»
+                        </div>
+                    </li>
+                    <li value="16">
+                        <strong>Контроль выбора.</strong> Проверьте, что модель пошла по ветке «Да, нужен инструмент» (Шаг 7 вашей схемы) и запросила <code>search_market</code>.
+                    </li>
+                    <li value="17">
+                        <strong>Эмуляция API.</strong> Выступите в роли блока «Сбор ответа API» (Шаг 9). Отправьте модели результат (Observation):
+                        <div class="raw-text-box">«Магазин А = 28 000 руб., Магазин Б = 31 000 руб.»</div>
+                    </li>
+                    <li value="18">
+                        <strong>Новый виток.</strong> Убедитесь, что модель сделала новый виток цикла (вернулась в «LLM Brain») и снова пошла в ветку инструментов, запросив <code>check_budget</code>.
+                    </li>
+                    <li value="19">
+                        <strong>Ответ системы.</strong> Снова передайте результат:
+                        <div class="raw-text-box">«Бюджет подтвержден, 1 500 000 руб.»</div>
+                    </li>
+                    <li value="20">
+                        <strong>Завершение цикла.</strong> Дождитесь, пока модель пойдет по ветке «Нет, данных достаточно» (Шаг 6 вашей схемы) и выдаст финальный ответ. Сделайте скриншот всего диалога.
+                    </li>
+                </ul>
+
+                <h3 class="part-title">Часть 3. Формализация инструментов (Подготовка к Лабораторной №7)</h3>
+                <ul class="practice-steps">
+                    <li value="21">
+                        <strong>Переход к коду.</strong> В реальных No-code системах (Make.com) оранжевый роутер (Шаг 7) не понимает текст, ему нужен строгий JSON. Создайте новый чат для настройки формата.
+                    </li>
+                    <li value="22">
+                        <strong>Жесткий синтаксис.</strong> Отправьте промпт с правилами форматирования:
+                        <div class="prompt-part">
+                            <span class="formula-badge">Форматирование вывода</span>
+                            <div class="prompt-example">Твои инструменты: search_market(item), check_budget(total). Если тебе нужно Действие, выдавай ТОЛЬКО объект JSON вида: {"action": "имя_инструмента", "params": {"ключ": "значение"}}. Никакого текста вокруг JSON!</div>
+                        </div>
+                    </li>
+                    <li value="23">
+                        <strong>Тест формата.</strong> Снова отправьте задачу про закупку 50 мониторов Dell.
+                    </li>
+                    <li value="24">
+                        <strong>Проверка.</strong> Получите чистый JSON-ответ. Например: 
+                        <div class="raw-text-box">{"action": "search_market", "params": {"item": "Dell UltraSharp"}}</div> 
+                        Это доказывает, что модуль ИИ готов передавать структурированные данные в следующие блоки No-code платформы.
+                    </li>
+                    <li value="25">
+                        <strong>Фиксация.</strong> Скопируйте промпт из шага 22 и полученный JSON для отчета.
+                    </li>
+                </ul>
+
+                <div class="submission-card">
+                    <h3>Оформление отчета</h3>
+                    <p>Вставьте в рабочий документ следующие материалы:</p>
+                    <ul class="practice-steps" style="margin-bottom: 0;">
+                        <li value="1">
+                            <strong>Схема:</strong> Спроектированная блок-схема архитектуры агента (из Draw.io).
+                        </li>
+                        <li value="2">
+                            <strong>Симуляция:</strong> Скриншот диалога с пошаговой симуляцией работы агента.
+                        </li>
+                        <li value="3">
+                            <strong>Структуры данных:</strong> Код итогового JSON-ответа (как доказательство настройки Tools).
+                        </li>
+                        <li value="4">
+                            <strong>Аналитический вывод (3-4 предложения):</strong> Опишите, почему возвратная стрелка из Шага 10 является критически важной для того, чтобы ИИ мог решить комплексную задачу, а не остановился после первого же шага.
+                        </li>
+                    </ul>
+                </div>
+
+            </section>
+        </article>
+    </main>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест | Упорядочивание</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --accent: #0070f3; --border: #eaeaea; --text-main: #333; --text-muted: #666;
+            --correct-bg: #f0fff4; --correct-border: #38a169; --correct-text: #22543d;
+            --wrong-bg: #fff5f5; --wrong-border: #e53e3e; --wrong-text: #742a2a;
+        }
+        .lecture-section { margin-top: 40px; margin-bottom: 40px; line-height: 1.6; }
+        .definition-card { background: #fdfdfd; border-left: 4px solid var(--accent); padding: 20px 25px; margin: 25px 0; border-radius: 4px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+        .quiz-card { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .quiz-question { font-size: 1.15rem; font-weight: 600; color: var(--text-main); margin-bottom: 20px; }
+        .score-banner { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); background: #fff; border: 2px solid var(--accent); border-radius: 30px; padding: 12px 30px; font-weight: bold; color: var(--accent); box-shadow: 0 8px 25px rgba(0, 112, 243, 0.25); z-index: 1000; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="index.html" class="logo">
+            <img src="Логотип.png" alt="Логотип курса" class="logo-img">
+        </a>
+        <nav>
+            <div class="nav-section">Курс лекций</div>
+            <ul>
+                <li><a href="index.html">О курсе</a></li>
+                <li><a href="lecture1.html">1. Введение в LLM</a></li>
+                <li><a href="lecture2.html">2. Промпт-инжиниринг</a></li>
+                <li><a href="lecture3.html">3. ИИ в анализе текстов</a></li>
+                <li><a href="lecture4.html">4. Визуальные и аудио-ассистенты</a></li>
+                <li><a href="lecture5.html">5. Безопасность данных</a></li>
+                <li><a href="lecture6.html">6. Автономные агенты</a></li>
+            </ul>
+            <div class="nav-section">Практика</div>
+            <ul>
+                <li><a href="task1.html">Лабораторная работа №1</a></li>
+                <li><a href="task2.html">Лабораторная работа №2</a></li>
+                <li><a href="task3.html">Лабораторная работа №3</a></li>
+                <li><a href="task4.html">Лабораторная работа №4</a></li>
+                <li><a href="task5.html">Лабораторная работа №5</a></li>
+                <li><a href="task6.html">Лабораторная работа №6</a></li>
+                <li><a href="task7.html">Лабораторная работа №7</a></li>
+                <li><a href="task8.html">Лабораторная работа №8</a></li>
+
+            </ul>
+            <div class="nav-section">Контрольные вопросы</div>
+            <ul>
+                <li><a href="test1.html">Одиночная выборка</a></li>
+                <li><a href="test2.html">Множественная выборка</a></li>
+                <li><a href="test3.html">Ввод значений</a></li>
+                <li><a href="test4.html" class="active">Упорядочивание</a></li>
+                <li><a href="test5.html">Сопоставление</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <h1 class="main-title">Тест: Упорядочивание</h1>
+
+        <div class="quiz-section">
+            <div class="quiz-question">1. Упорядочьте технические этапы работы LLM при предсказании текста в правильной последовательности:</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Предсказание вероятности</li>
+                    <li>Токенизация текста</li>
+                    <li>Векторное представление (перевод в числа)</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">2. Упорядочьте стадии обучения нейросети (от первой к последней):</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>RLHF (Обучение с подкреплением на основе отзывов)</li>
+                    <li>Pre-training (Предварительное обучение на массиве данных)</li>
+                    <li>Instruction Fine-Tuning (Дообучение на инструкциях)</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">3. Упорядочьте алгоритм итеративного подхода при работе с промптами:</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Критика и аудит (указание на слабые места)</li>
+                    <li>Масштабирование (расширение удачных частей)</li>
+                    <li>Прототипирование (создание черновика)</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">4. Упорядочьте алгоритм подхода Chain of Thought (Цепочка рассуждений):</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Промежуточная верификация (самоконтроль)</li>
+                    <li>Декомпозиция задачи (разделение)</li>
+                    <li>Синтез финального вывода</li>
+                    <li>Последовательная генерация (описание рассуждений)</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">5. Упорядочьте шаги постановки задачи для качественной суммаризации текста:</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Ограничение по объему (лимит слов/абзацев)</li>
+                    <li>Определение аудитории (для кого пишется)</li>
+                    <li>Фокус внимания (на что смотреть)</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">6. Упорядочьте логический процесс извлечения и структурирования данных нейросетью:</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Выделение тезисов (игнорирование вводных слов)</li>
+                    <li>Приоритизация (ранжирование мыслей)</li>
+                    <li>Атрибуция (связывание действия с субъектом)</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">7. Упорядочьте цикл работы с визуальным ИИ (от первой генерации к финалу):</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Селекция и Вариативность</li>
+                    <li>Прототипирование</li>
+                    <li>Масштабирование</li>
+                    <li>Локальная коррекция</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">8. Упорядочьте этапы безопасной очистки (санитизации) данных перед отправкой в ИИ:</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Контекстное ограничение (защита от галлюцинаций)</li>
+                    <li>Обезличивание и маскировка</li>
+                    <li>Блокировка обучения на загруженных данных в настройках</li>
+                    <li>Оценка критичности информации</li>
+                </ol>
+            </div>
+        </div>
+  <div class="quiz-question">9. Упорядочьте базовую событийно-ориентированную логику работы автономного ИИ-агента:</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Аналитический модуль (принятие решения нейросетью)</li>
+                    <li>Исполнительный модуль (физическое изменение среды)</li>
+                    <li>Триггер (наступление заданного условия)</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">10. Упорядочьте этапы безопасной сборки и внедрения ИИ-агента в No-code платформе (от первого к последнему):</div>
+            <div class="quiz-options">
+                <ol>
+                    <li>Создание узла подтверждения (Протокол «Черновика»)</li>
+                    <li>Исполнительное действие (отправка ответа/изменение статуса)</li>
+                    <li>Настройка триггера (отслеживание точки входа)</li>
+                    <li>Обработка аналитическим модулем (инструкция ИИ)</li>
+                </ol>
+            </div>
+           </div>
+
+        <div class="quiz-key">
+            <strong>Ключ:</strong><br>
+            1-231, 2-231, 3-312, 4-2413, 5-231, 6-132, 7-2143, 8-4231, 9-312, 10-3412
+        </div>
+    </main>
+</body>
+</html>

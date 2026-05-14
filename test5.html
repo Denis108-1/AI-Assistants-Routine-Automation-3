@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест | Сопоставление</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --accent: #0070f3; --border: #eaeaea; --text-main: #333; --text-muted: #666;
+            --correct-bg: #f0fff4; --correct-border: #38a169; --correct-text: #22543d;
+            --wrong-bg: #fff5f5; --wrong-border: #e53e3e; --wrong-text: #742a2a;
+        }
+        .lecture-section { margin-top: 40px; margin-bottom: 40px; line-height: 1.6; }
+        .definition-card { background: #fdfdfd; border-left: 4px solid var(--accent); padding: 20px 25px; margin: 25px 0; border-radius: 4px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+        .quiz-card { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .quiz-question { font-size: 1.15rem; font-weight: 600; color: var(--text-main); margin-bottom: 20px; }
+        .score-banner { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); background: #fff; border: 2px solid var(--accent); border-radius: 30px; padding: 12px 30px; font-weight: bold; color: var(--accent); box-shadow: 0 8px 25px rgba(0, 112, 243, 0.25); z-index: 1000; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="index.html" class="logo">
+            <img src="Логотип.png" alt="Логотип курса" class="logo-img">
+        </a>
+        <nav>
+            <div class="nav-section">Курс лекций</div>
+            <ul>
+                <li><a href="index.html">О курсе</a></li>
+                <li><a href="lecture1.html">1. Введение в LLM</a></li>
+                <li><a href="lecture2.html">2. Промпт-инжиниринг</a></li>
+                <li><a href="lecture3.html">3. ИИ в анализе текстов</a></li>
+                <li><a href="lecture4.html">4. Визуальные и аудио-ассистенты</a></li>
+                <li><a href="lecture5.html">5. Безопасность данных</a></li>
+                <li><a href="lecture6.html">6. Автономные агенты</a></li>
+            </ul>
+            <div class="nav-section">Практика</div>
+            <ul>
+                <li><a href="task1.html">Лабораторная работа №1</a></li>
+                <li><a href="task2.html">Лабораторная работа №2</a></li>
+                <li><a href="task3.html">Лабораторная работа №3</a></li>
+                <li><a href="task4.html">Лабораторная работа №4</a></li>
+                <li><a href="task5.html">Лабораторная работа №5</a></li>
+                <li><a href="task6.html">Лабораторная работа №6</a></li>
+                <li><a href="task7.html">Лабораторная работа №7</a></li>
+                <li><a href="task8.html">Лабораторная работа №8</a></li>
+
+            </ul>
+            <div class="nav-section">Контрольные вопросы</div>
+            <ul>
+                <li><a href="test1.html">Одиночная выборка</a></li>
+                <li><a href="test2.html">Множественная выборка</a></li>
+                <li><a href="test3.html">Ввод значений</a></li>
+                <li><a href="test4.html">Упорядочивание</a></li>
+                <li><a href="test5.html" class="active">Сопоставление</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <h1 class="main-title">Тест: Сопоставление</h1>
+
+        <div class="quiz-section">
+            <div class="quiz-question">1. Сопоставьте платформы ИИ и их ключевые специализации:</div>
+            <div class="quiz-lists">
+                <ol>
+                    <li>ChatGPT</li>
+                    <li>Claude</li>
+                    <li>YandexGPT</li>
+                    <li>GigaChat</li>
+                </ol>
+                <ol>
+                    <li>Глубокое понимание русскоязычного контекста</li>
+                    <li>Синхронизация с Kandinsky для генерации картинок</li>
+                    <li>Математика, сложная аналитика и код</li>
+                    <li>Анализ огромных PDF и литературный стиль</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">2. Сопоставьте типы архитектур с их спецификой удержания данных:</div>
+            <div class="quiz-lists">
+                <ol>
+                    <li>Публичные облачные сервисы</li>
+                    <li>Корпоративные решения (API)</li>
+                    <li>Локальные развертывания</li>
+                </ol>
+                <ol>
+                    <li>Политика нулевого обучения (изолированные вычисления)</li>
+                    <li>Абсолютная оффлайн-изоляция без интернета</li>
+                    <li>Данные по умолчанию сохраняются для дообучения модели</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">3. Сопоставьте уязвимости ИИ с их механизмами:</div>
+            <div class="quiz-lists">
+                <ol>
+                    <li>Непреднамеренная утечка</li>
+                    <li>Промпт-инъекция</li>
+                    <li>Отравление цепочки поставок</li>
+                </ol>
+                <ol>
+                    <li>Генерация ИИ выдуманной библиотеки кода, которую хакеры создают в реальности</li>
+                    <li>Передача сотрудником закрытой информации в публичный чат-бот</li>
+                    <li>Внедрение скрытой вредоносной инструкции в документ или на сайт</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">4. Сопоставьте техники промпт-инжиниринга и сферы их применения:</div>
+            <div class="quiz-lists">
+                <ol>
+                    <li>Одиночный промпт</li>
+                    <li>Итеративный диалог</li>
+                    <li>Цепочка рассуждений (CoT)</li>
+                </ol>
+                <ol>
+                    <li>Математика, программирование и минимизация логических ошибок</li>
+                    <li>Творческие задачи, написание статей и тонкая настройка стиля</li>
+                    <li>Простые рутинные задачи (перевод, быстрая суммаризация)</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">5. Сопоставьте элементы формулы промпта с их функционалом:</div>
+            <div class="quiz-lists">
+                <ol>
+                    <li>Роль</li>
+                    <li>Контекст</li>
+                    <li>Задача</li>
+                    <li>Формат</li>
+                </ol>
+                <ol>
+                    <li>Задает предысторию и описывает целевую аудиторию</li>
+                    <li>Задает внешний вид ответа (таблица, список, JSON)</li>
+                    <li>Определяет конкретное действие (напиши, проанализируй)</li>
+                    <li>Активирует специфический профессиональный сленг и подход</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">6. Сопоставьте ключевые понятия с их определениями:</div>
+            <div class="quiz-lists">
+                <ol>
+                    <li>LLM (Языковая модель)</li>
+                    <li>ИИ-ассистент</li>
+                    <li>Механизм внимания</li>
+                </ol>
+                <ol>
+                    <li>Программный продукт с интерфейсом, памятью и набором правил</li>
+                    <li>Способность нейросети определять значимость разных слов в контексте</li>
+                    <li>Математический «двигатель», предсказывающий вероятности токенов</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">7. Сопоставьте визуальные нейросети с их лучшим вариантом применения:</div>
+            <div class="quiz-lists">
+                <ol>
+                    <li>Midjourney</li>
+                    <li>DALL-E 3</li>
+                    <li>Шедеврум</li>
+                </ol>
+                <ol>
+                    <li>Быстрые наброски на телефоне и социальное взаимодействие</li>
+                    <li>Точное следование сложным логическим инструкциям и текст на картинках</li>
+                    <li>Максимальное качество, композиция и фотореалистичная эстетика</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">8. Сопоставьте части визуального промпта с их примерами:</div>
+            <div class="quiz-lists">
+                <ol>
+                    <li>Окружение</li>
+                    <li>Стиль</li>
+                    <li>Освещение</li>
+                    <li>Детализация</li>
+                </ol>
+                <ol>
+                    <li>"мягкий рассеянный солнечный свет, туман"</li>
+                    <li>"фотореалистичные текстуры, 8k, Unreal Engine 5"</li>
+                    <li>"интегрированный в ландшафт хвойного леса"</li>
+                    <li>"архитектурная 3D-визуализация, киберпанк"</li>
+                </ol>
+            </div>
+            
+            <div class="quiz-question">9. Сопоставьте категории инструментов для создания агентов с их архитектурными особенностями:</div>
+            <div class="quiz-lists">
+                <ol>
+                    <li>Изолированные ассистенты (Custom agents)</li>
+                    <li>Платформы No-Code интеграции (Make, Zapier)</li>
+                    <li>Браузерные ИИ-агенты</li>
+                </ol>
+                <ol>
+                    <li>Парсинг DOM-дерева текущей веб-страницы</li>
+                    <li>Использование RAG-архитектуры и внутренних баз знаний</li>
+                    <li>Маршрутизация данных между приложениями через API-шлюзы</li>
+                </ol>
+            </div>
+
+            <div class="quiz-question">10. Сопоставьте специфические риски автоматизации ИИ с их корневыми причинами:</div>
+            <div class="quiz-lists">
+                <ol>
+                    <li>Слепое исполнение команд</li>
+                    <li>Цепная реакция ошибок</li>
+                    <li>Бесконечные циклы</li>
+                </ol>
+                <ol>
+                    <li>Неумение ИИ вовремя остановиться при возникновении непреодолимой преграды</li>
+                    <li>Буквальное понимание команд и отсутствие «жизненного опыта»</li>
+                    <li>Высокая скорость работы алгоритма без промежуточных проверок</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="quiz-key">
+            <strong>Ключ:</strong><br>
+            1-(1:3);(2:4);(3:1);(4:2)<br>
+            2-(1:3);(2:1);(3:2)<br>
+            3-(1:2);(2:3);(3:1)<br>
+            4-(1:3);(2:2);(3:1)<br>
+            5-(1:4);(2:1);(3:3);(4:2)<br>
+            6-(1:3);(2:1);(3:2)<br>
+            7-(1:3);(2:2);(3:1)<br>
+            8-(1:3);(2:4);(3:1);(4:2)<br>
+            9-(1:2);(2:3);(3:1)<br>
+            10-(1:2);(2:3);(3:1)
+        </div>
+    </main>
+</body>
+</html>

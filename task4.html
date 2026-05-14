@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 4 | ИИ-Ассистенты</title>
+    <!-- Подключаем общий файл стилей -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Специфичные стили (синхронизированы с остальными страницами) */
+        .lecture-section { margin-top: 40px; margin-bottom: 40px; line-height: 1.6; }
+        .lecture-section h2 { 
+            font-size: 1.8rem; 
+            color: var(--accent); 
+            border-bottom: 2px solid var(--border); 
+            padding-bottom: 12px; 
+            margin-bottom: 20px; 
+        }
+        
+        .part-title {
+            font-size: 1.4rem;
+            color: #2d3748;
+            margin: 35px 0 15px 0;
+            padding-left: 15px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .definition-card {
+            background: #fdfdfd;
+            border-left: 4px solid var(--accent);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .prompt-part {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        
+        .prompt-example { 
+            background: #f4faff; 
+            padding: 12px 15px; 
+            border-radius: 6px; 
+            font-size: 1rem; 
+            border-left: 3px solid #66a8ff;
+            color: #333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.5;
+        }
+
+        .raw-text-box {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px dashed #cbd5e0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            color: #4a5568;
+            margin: 10px 0;
+        }
+
+        .figure-box { margin: 40px 0; text-align: center; }
+        .figure-box svg {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+        }
+        .figure-label { font-size: 0.9rem; color: #777; margin-top: 10px; display: block; }
+
+        .content-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        /* Список шагов лабораторной */
+        .practice-steps {
+            counter-reset: practice-counter;
+            list-style: none;
+            padding: 0;
+        }
+        .practice-steps > li {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+            color: var(--text-main);
+        }
+        .practice-steps > li::before {
+            content: attr(value);
+            position: absolute;
+            left: 0;
+            top: -2px;
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 6px rgba(0, 112, 243, 0.3);
+        }
+
+        /* Блок для сдачи работы */
+        .submission-card {
+            background: #f2fcf4;
+            border: 1px solid #c6f6d5;
+            border-left: 6px solid #38a169;
+            padding: 25px 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+        .submission-card h3 {
+            margin-top: 0;
+            color: #276749;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .formula-badge {
+            display: inline-block;
+            background: #eef6ff;
+            color: #0070f3;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            border: 1px solid #cce3ff;
+        }
+        
+        .result-highlight {
+            background: #fffacd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="index.html" class="logo">
+        <img src="Логотип.png" alt="Логотип курса" class="logo-img">
+        </a>
+        <nav>
+           
+            <div class="nav-section">Практика</div>
+            <ul>
+                <li><a href="index.html">← На главную</a></li>
+                <li><a href="task1.html">Лабораторная работа №1</a></li>
+                <li><a href="task2.html">Лабораторная работа №2</a></li>
+                <li><a href="task3.html">Лабораторная работа №3</a></li>
+                <li><a href="task4.html" class="active">Лабораторная работа №4</a></li>
+                <li><a href="task5.html">Лабораторная работа №5</a></li>
+                <li><a href="task6.html">Лабораторная работа №6</a></li>
+                <li><a href="task7.html">Лабораторная работа №7</a></li>
+                <li><a href="task8.html">Лабораторная работа №8</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <header class="top-header">
+            <span class="breadcrumb">Практика / Лабораторная работа №4</span>
+        </header>
+
+        <article class="lecture-article">
+            <h1 class="main-title">Лабораторная №4: Генеративное медиа и визуально-акустический промпт-инжиниринг</h1>
+            
+            <div class="definition-card" style="background: #eef6ff; border-left-color: #0070f3;">
+                <strong>Цель работы</strong> — сформировать практические навыки работы с визуальными (Text-to-Image) и аудио-нейросетями. В ходе практики студенты освоят анатомию эффективного медиа-промпта, преодолеют феномен «визуального усреднения» и создадут готовый пакет медиа-ассетов (логотип, постер, аудио-концепт) для выдуманного студенческого проекта. Заключительный этап включает использование текстовой LLM в качестве арт-директора для автоматизации генерации визуальных концептов.
+            </div>
+
+            <!-- Изображение, подходящее по смыслу (генерация, дизайн, арт) -->
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80" alt="Генеративное искусство и дизайн" class="content-image">
+
+            <section class="lecture-section">
+                
+                <h3 class="part-title">Подготовительный этап</h3>
+                <ul class="practice-steps">
+                    <li value="1">
+                        <strong>Создайте рабочий документ</strong> <code>Lab4_Media_Фамилия.docx</code>.
+                    </li>
+                    <li value="2">
+                        <strong>Откройте в браузере или на телефоне</strong> бесплатную нейросеть для генерации изображений: Kandinsky (от Сбера) или Шедеврум (от Яндекса).
+                    </li>
+                    <li value="3">
+                        <strong>Для текстовых задач (в Части 4)</strong> откройте YandexGPT, GigaChat или ChatGPT.
+                    </li>
+                    <li value="4">
+                        <strong>Важное правило:</strong> Внимательно следите за формулой промпта из лекции: <em>Объект + Окружение + Стиль + Освещение + Детализация</em>.
+                    </li>
+                </ul>
+
+                <h3 class="part-title">Часть 1: Преодоление «визуального усреднения» (Разработка Логотипа)</h3>
+                <p><em>Легенда:</em> Вы создаете визуальное оформление для нового студенческого клуба настольных игр «Dice & Dragons» (или любое другое название на ваш выбор).</p>
+                <ul class="practice-steps">
+                    <li value="5">
+                        <strong>Шаг 1: Базовый промпт (Как делает большинство).</strong>
+                        <div class="prompt-part">
+                            <span class="formula-badge" style="background: #fff5f5; color: #c53030; border-color: #feb2b2;">Обычный запрос</span>
+                            <div class="prompt-example">Логотип для клуба настольных игр</div>
+                        </div>
+                        • <strong>Результат в отчет:</strong> Заголовок <span class="result-highlight">«1.1. Визуальное усреднение»</span>. Вставьте полученную картинку. Опишите одним предложением, почему этот результат выглядит как дешевый стоковый клипарт (обратите внимание на артефакты, шрифты и банальность).
+                    </li>
+                    <li value="6">
+                        <strong>Шаг 2: Инженерный подход (Использование формулы).</strong> Применим структуру идеального медиа-промпта.
+                        <div class="prompt-part">
+                            <span class="formula-badge">Формула в действии</span>
+                            <div class="prompt-example">(Объект) 3D-иконка игрального кубика d20, вокруг которого обвивается дракон, (Окружение) на изолированном черном фоне, (Стиль) минималистичный киберпанк, векторная графика, (Освещение) мягкая неоновая подсветка фиолетового и бирюзового цвета, (Детали) высокая детализация, 8k, Unreal Engine 5.</div>
+                        </div>
+                        • <strong>Результат в отчет:</strong> Заголовок <span class="result-highlight">«1.2. Формула в действии»</span>. Вставьте картинку. Оцените, насколько изменилось качество работы при добавлении стилистики и света.
+                    </li>
+                </ul>
+
+                <h3 class="part-title">Часть 2: Итеративный процесс и режиссура кадра (Рекламный постер)</h3>
+                <p><em>Задача:</em> Создать атмосферный рекламный постер для привлечения студентов на первый турнир клуба.</p>
+                <ul class="practice-steps">
+                    <li value="7">
+                        <strong>Шаг 3: Генерация основы (Концепт-арт).</strong>
+                        <div class="prompt-part">
+                            <span class="formula-badge">Режиссура кадра</span>
+                            <div class="prompt-example">(Объект) Группа радостных студентов разных национальностей играет в сложную настольную игру, (Окружение) они сидят за большим деревянным столом в современной университетской библиотеке, (Освещение) золотой час, лучи солнца падают из большого окна, объемное освещение, (Стиль) фотореализм, снято на объектив 35мм, кинематографичная перспектива, (Детали) высокая детализация лиц, соотношение сторон 16:9.</div>
+                        </div>
+                        • <strong>Результат в отчет:</strong> Вставьте изображение под заголовком <span class="result-highlight">«2.1. Рекламный постер (Драфт 1)»</span>.
+                    </li>
+                    <li value="8">
+                        <strong>Шаг 4: Вариативность (Смена настроения через освещение).</strong> Скопируйте промпт из Шага 3, но кардинально измените Окружение и Освещение.
+                        <div class="prompt-part">
+                            <span class="formula-badge">Смена сеттинга</span>
+                            <div class="prompt-example"><em>Замените библиотеку и солнце на:</em> «...в уютной фэнтези-таверне, мягкий теплый свет от горящего камина и свечей, глубокие тени...». Остальные параметры оставьте без изменений.</div>
+                        </div>
+                        • <strong>Результат в отчет:</strong> Вставьте новое изображение под заголовком <span class="result-highlight">«2.2. Рекламный постер (Смена сеттинга)»</span>.
+                    </li>
+                </ul>
+
+                <!-- Инфографика: Взаимодействие Текстовой LLM и Визуальной Нейросети -->
+                <div class="figure-box">
+                    <svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="800" height="220" fill="#fcfcfc" rx="12"/>
+                        
+                        <!-- Блок 1: Идея -->
+                        <g transform="translate(40, 70)">
+                            <rect width="130" height="60" rx="8" fill="#e2e8f0" stroke="#cbd5e0" stroke-width="2"/>
+                            <text x="65" y="35" font-family="sans-serif" font-size="14" font-weight="bold" fill="#4a5568" text-anchor="middle">Простая Идея</text>
+                        </g>
+
+                        <path d="M 170 100 L 210 100" stroke="#cbd5e0" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+                        <!-- Блок 2: Текстовая LLM (Арт-директор) -->
+                        <g transform="translate(220, 70)">
+                            <rect width="150" height="60" rx="8" fill="#eef6ff" stroke="#0070f3" stroke-width="2"/>
+                            <text x="75" y="27" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0070f3" text-anchor="middle">Текстовая LLM</text>
+                            <text x="75" y="45" font-family="sans-serif" font-size="11" fill="#0070f3" text-anchor="middle">(Упаковка в формулу)</text>
+                        </g>
+
+                        <path d="M 370 100 L 410 100" stroke="#0070f3" stroke-width="3" fill="none" marker-end="url(#arrow-blue)"/>
+
+                        <!-- Блок 3: Визуальная сеть -->
+                        <g transform="translate(420, 70)">
+                            <rect width="150" height="60" rx="8" fill="#fff5f2" stroke="#d97757" stroke-width="2"/>
+                            <text x="75" y="27" font-family="sans-serif" font-size="14" font-weight="bold" fill="#d97757" text-anchor="middle">Kandinsky / MidJ</text>
+                            <text x="75" y="45" font-family="sans-serif" font-size="11" fill="#d97757" text-anchor="middle">(Рендер изображения)</text>
+                        </g>
+
+                        <path d="M 570 100 L 610 100" stroke="#d97757" stroke-width="3" fill="none" marker-end="url(#arrow-red)"/>
+
+                        <!-- Блок 4: Финальный Ассет -->
+                        <g transform="translate(620, 60)">
+                            <rect width="140" height="80" rx="8" fill="#38a169" stroke="#2f855a" stroke-width="2"/>
+                            <text x="70" y="38" font-family="sans-serif" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">Готовый Ассет</text>
+                            <text x="70" y="55" font-family="sans-serif" font-size="10" fill="#e6fffa" text-anchor="middle">8K, Детализация</text>
+                        </g>
+
+                        <!-- Определения маркеров стрелки -->
+                        <defs>
+                            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#a0aec0" />
+                            </marker>
+                            <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#0070f3" />
+                            </marker>
+                            <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97757" />
+                            </marker>
+                        </defs>
+
+                        <text x="400" y="190" font-family="sans-serif" font-size="13" font-weight="bold" fill="#4a5568" text-anchor="middle">Рис 1. Делегирование создания промптов: LLM как Арт-директор.</text>
+                    </svg>
+                </div>
+
+                <h3 class="part-title">Часть 3: Аудио-ассистенты (Синтез музыки и речи)</h3>
+                <p>Поскольку не все аудио-сети доступны без регистрации, здесь мы тренируемся составлять математически точные координаты для аудио-пространства.</p>
+                <ul class="practice-steps">
+                    <li value="9">
+                        <strong>Шаг 5: Промпт для генерации фоновой музыки (Suno / Udio).</strong> Представьте, что вам нужен саундтрек для промо-ролика вашего клуба. Время выступает аналогом холста.
+                        <br><br>
+                        <em>Задание:</em> Напишите текстовый промпт для генерации музыки, указав жанр, темп (BPM), инструменты и настроение.
+                        <div class="prompt-part">
+                            <span class="formula-badge">Пример промпта (Аудио)</span>
+                            <div class="prompt-example">Эпичная оркестровая музыка для трейлера, медленный нарастающий темп, 80 bpm, солирующая виолончель и тяжелые барабаны, таинственное настроение, переход в героический финал, инструментальный трек без вокала.</div>
+                        </div>
+                        • <strong>Результат в отчет:</strong> Заголовок <span class="result-highlight">«3.1. Координаты аудио-пространства»</span>. Вставьте ваш придуманный аудио-промпт.
+                    </li>
+                    <li value="10">
+                        <strong>Шаг 6: Настройка Text-to-Speech (ElevenLabs / SteosVoice).</strong>
+                        <br><em>Задание:</em> Напишите техническое задание для нейросети-диктора, которая будет озвучивать ваш ролик. Укажите пол, возраст, тембр и интонацию.
+                        <div class="prompt-part">
+                            <span class="formula-badge">Пример ТЗ для голоса</span>
+                            <div class="prompt-example">Мужской голос, 30-35 лет, глубокий баритон. Интонация: таинственная в начале, энергичная и призывающая в конце. Текст: "Брось кости... и измени свою судьбу. Добро пожаловать в клуб". Пауза после слова "кости" 1.5 секунды.</div>
+                        </div>
+                        • <strong>Результат в отчет:</strong> Заголовок <span class="result-highlight">«3.2. Режиссура диктора»</span>. Вставьте текст ТЗ.
+                    </li>
+                </ul>
+
+                <h3 class="part-title">Часть 4: LLM как Арт-директор</h3>
+                <p>Часто придумывать детальные промпты с нуля тяжело. Делегируем эту задачу текстовому ИИ.</p>
+                <ul class="practice-steps">
+                    <li value="11">
+                        <strong>Шаг 7: Синхронизация текстовых и визуальных моделей.</strong> Откройте YandexGPT (или аналог).
+                        <div class="prompt-part">
+                            <span class="formula-badge">Промпт-генератор</span>
+                            <div class="prompt-example">Ты профессиональный арт-директор. Я готовлю презентацию о пользе настольных игр для развития мозга. Мне нужны 3 картинки для слайдов. Используя формулу "Объект + Окружение + Стиль + Освещение + Детализация", напиши 3 детальных промпта на русском языке, которые я смогу скопировать в нейросеть Kandinsky. Стиль всех картинок должен быть единым — плоская минималистичная векторная графика в синих и желтых тонах.</div>
+                        </div>
+                        • <strong>Результат в отчет:</strong> Заголовок <span class="result-highlight">«4.1. Автоматизация концептов»</span>. Скопируйте 3 сгенерированных промпта, выданных нейросетью. По желанию: прогоните один из них через Kandinsky и приложите результат.
+                    </li>
+                </ul>
+
+                <!-- Блок для оформления отчета (Часть 5) -->
+                <div class="submission-card">
+                    <h3>Часть 5: Контроль качества (Аналитический вывод)</h3>
+                    <p style="margin-bottom: 15px; color: #2f855a;"><strong>Шаг 8: Сравнение и рефлексия.</strong> В конце документа <code>Lab4_Media_Фамилия.docx</code> ответьте на 3 вопроса:</p>
+                    <ul class="practice-steps" style="margin-bottom: 0;">
+                        <li value="1">
+                            <strong>Анализ формулы:</strong> Как конкретно использование параметров «Стиль» и «Освещение» в Шаге 2 помогло исправить ошибки «усредненного» промпта из Шага 1?
+                        </li>
+                        <li value="2">
+                            <strong>Артефакты нейросетей:</strong> Присмотревшись к постеру из Шагов 3-4, какие типичные ошибки визуального ИИ вы заметили (проблемы с пальцами, текстом, логикой теней)? Как функция Inpainting (частичная перерисовка) могла бы помочь это исправить?
+                        </li>
+                        <li value="3">
+                            <strong>Практическая польза:</strong> В какой реальной задаче по вашей текущей учебе или работе вы могли бы применить связку «Текстовая LLM (для идеи) + Визуальная сеть (для картинки)» уже на этой неделе?
+                        </li>
+                    </ul>
+                    <hr style="border: none; border-top: 1px solid #c6f6d5; margin: 20px 0;">
+                    <p style="font-weight: bold; color: #276749; text-align: center; margin-bottom: 0;">Финальный шаг: Сохраните файл в формате PDF и отправьте преподавателю.</p>
+                </div>
+
+            </section>
+        </article>
+    </main>
+</body>
+</html>

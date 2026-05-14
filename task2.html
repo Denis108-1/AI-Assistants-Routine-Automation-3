@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 2 | ИИ-Ассистенты</title>
+    <!-- Подключаем общий файл стилей -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Специфичные стили (синхронизированы с остальными страницами) */
+        .lecture-section { margin-top: 40px; margin-bottom: 40px; line-height: 1.6; }
+        .lecture-section h2 { 
+            font-size: 1.8rem; 
+            color: var(--accent); 
+            border-bottom: 2px solid var(--border); 
+            padding-bottom: 12px; 
+            margin-bottom: 20px; 
+        }
+        
+        .definition-card {
+            background: #fdfdfd;
+            border-left: 4px solid var(--accent);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .prompt-part {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        
+        .prompt-example { 
+            background: #f4faff; 
+            padding: 12px 15px; 
+            border-radius: 6px; 
+            font-size: 1rem; 
+            border-left: 3px solid #66a8ff;
+            color: #333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.5;
+        }
+
+        .figure-box { margin: 40px 0; text-align: center; }
+        .figure-box svg {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+        }
+        .figure-label { font-size: 0.9rem; color: #777; margin-top: 10px; display: block; }
+
+        .content-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        /* Список шагов лабораторной */
+        .practice-steps {
+            counter-reset: practice-counter;
+            list-style: none;
+            padding: 0;
+        }
+        .practice-steps > li {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+            color: var(--text-main);
+        }
+        .practice-steps > li::before {
+            counter-increment: practice-counter;
+            content: counter(practice-counter);
+            position: absolute;
+            left: 0;
+            top: -2px;
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 6px rgba(0, 112, 243, 0.3);
+        }
+
+        /* Блок для сдачи работы */
+        .submission-card {
+            background: #f2fcf4;
+            border: 1px solid #c6f6d5;
+            border-left: 6px solid #38a169;
+            padding: 25px 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+        .submission-card h3 {
+            margin-top: 0;
+            color: #276749;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        .formula-badge {
+            display: inline-block;
+            background: #eef6ff;
+            color: #0070f3;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            border: 1px solid #cce3ff;
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="index.html" class="logo">
+        <img src="Логотип.png" alt="Логотип курса" class="logo-img">
+        </a>
+        <nav>
+            
+            <div class="nav-section">Практика</div>
+            <ul>
+                <li><a href="index.html">← На главную</a></li>
+                <li><a href="task1.html">Лабораторная работа №1</a></li>
+                <li><a href="task2.html" class="active">Лабораторная работа №2</a></li>
+                <li><a href="task3.html">Лабораторная работа №3</a></li>
+                <li><a href="task4.html">Лабораторная работа №4</a></li>
+                <li><a href="task5.html">Лабораторная работа №5</a></li>
+                <li><a href="task6.html">Лабораторная работа №6</a></li>
+                <li><a href="task7.html">Лабораторная работа №7</a></li>
+                <li><a href="task8.html">Лабораторная работа №8</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <header class="top-header">
+            <span class="breadcrumb">Практика / Лабораторная работа №2</span>
+        </header>
+
+        <article class="lecture-article">
+            <h1 class="main-title">Лабораторная №2: Управление качеством текста и итерации</h1>
+            
+            <div class="definition-card" style="background: #eef6ff; border-left-color: #0070f3;">
+                В этой лабораторной работе мы научимся управлять качеством генерируемого текста, последовательно усложняя наш запрос к нейросети. Наша цель — написать профессиональное письмо преподавателю с просьбой перенести срок сдачи курсовой работы, используя инженерный подход к промптам.
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80" alt="Работа с текстом" class="content-image">
+
+            <section class="lecture-section">
+                <h2>Ход выполнения работы</h2>
+                
+                <ol class="practice-steps">
+                    <li>
+                        <strong>Открыть в браузере</strong> веб-версию сервиса YandexGPT (адрес: <em>a.ya.ru</em>) или GigaChat (адрес: <em>giga.chat</em>).
+                    </li>
+                    <li>
+                        <strong>Авторизоваться</strong> в системе под своей учетной записью.
+                    </li>
+                    <li>
+                        <strong>Изучить функционал копирования:</strong> найдите иконку "Копировать текст" (обычно выглядит как два квадратика), которая появляется под каждым ответом нейросети. Она понадобится для составления отчета.
+                    </li>
+                    <li>
+                        <strong>Создать новый диалог</strong> (чат), чтобы начать работу с чистого листа без лишнего контекста.
+                    </li>
+                    <li>
+                        <strong>Шаг 1: Базовый (плохой) промпт.</strong> В поле ввода текста ввести максимально простой запрос:
+                        <div class="prompt-part">
+                            <span class="formula-badge">Низкая детализация</span>
+                            <div class="prompt-example">Напиши письмо преподу, что я не успеваю сдать курсач вовремя.</div>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Отправить запрос</strong> и дождаться генерации текста.
+                    </li>
+                    <li>
+                        <strong>Оценить качество.</strong> Скорее всего, ответ будет слишком фамильярным, коротким или содержать общие фразы без конкретики. <strong>Скопировать этот ответ</strong> в отдельный текстовый документ (Word) под заголовком «Вариант 1».
+                    </li>
+                    <li>
+                        <strong>Провести самоанализ ответа:</strong> зафиксируйте мысленно, чего не хватает в тексте (нет имени, нет причины, нет конкретной просьбы о новом сроке).
+                    </li>
+                    <li>
+                        <strong>Шаг 2: Добавление контекста и задачи.</strong> В этом же чате ввести улучшенный вариант запроса, добавив немного деталей:
+                        <div class="prompt-part">
+                            <span class="formula-badge">Контекст + Задача</span>
+                            <div class="prompt-example">Напиши официальное письмо преподавателю по имени Иван Иванович. Я студент 3 курса. Не успеваю сдать курсовую работу по экономике, потому что неделю болел. Прошу перенести дедлайн на 3 дня. Напиши вежливо.</div>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Отправить запрос</strong> и дождаться результата.
+                    </li>
+                    <li>
+                        <strong>Сравнить результаты.</strong> Оцените, как добавление контекста изменило объем и тональность текста. <strong>Скопировать полученный ответ</strong> в ваш документ под заголовком «Вариант 2».
+                    </li>
+                    <li>
+                        <strong>Создать новый диалог (чат)</strong>. Это обязательный шаг, чтобы модель «забыла» предыдущие черновики и не смешивала стили.
+                    </li>
+                    <li>
+                        <strong>Шаг 3: Идеальный промпт.</strong> Ввести в поле следующий текст, соблюдая полную структуру (Роль + Контекст + Задача + Формат + Ограничения):
+                        <div class="prompt-part">
+                            <span class="formula-badge">Full Framework (R-C-T-F-C)</span>
+                            <div class="prompt-example">
+                                Действуй как вежливый и ответственный студент-отличник (Роль). Я пишу письмо строгому профессору кафедры экономики Ивану Ивановичу. Я пропустил неделю учебы из-за гриппа (есть справка), поэтому моя курсовая работа на тему "Инфляция" готова только на 80% (Контекст). Твоя задача: написать письмо с извинениями и аргументированной просьбой сдвинуть срок сдачи на ближайшую пятницу (Задача). Напиши письмо в формате email-сообщения: укажи тему письма, приветствие, основную часть и прощание с подписью (Формат). Письмо должно быть коротким, максимум 3 абзаца. Не используй оправдательный тон, пиши по делу и с уважением. Не используй смайлики (Ограничения).
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Отправить запрос</strong>, нажав на кнопку SEND.
+                    </li>
+                    <li>
+                        <strong>Проверить выполнение ограничений.</strong> Убедиться, что ИИ учел все требования: наличие темы письма, 3 абзаца, отсутствие смайликов.
+                    </li>
+                    <li>
+                        <strong>Скопировать ответ</strong> в документ под заголовком «Вариант 3».
+                    </li>
+
+                    <!-- Инфографика: Лестница качества -->
+                    <div class="figure-box">
+                        <svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="800" height="320" fill="#fcfcfc" rx="12"/>
+                            
+                            <!-- Ступень 1 -->
+                            <g transform="translate(60, 220)">
+                                <rect width="180" height="65" rx="10" fill="#e2e8f0" stroke="#cbd5e0" stroke-width="2"/>
+                                <text x="90" y="28" font-family="sans-serif" font-size="14" font-weight="bold" fill="#4a5568" text-anchor="middle">1. Базовый запрос</text>
+                                <text x="90" y="48" font-family="sans-serif" font-size="11" fill="#718096" text-anchor="middle">Действие без деталей</text>
+                            </g>
+
+                            <!-- Пунктир 1-2 -->
+                            <path d="M 240 252 L 310 185" stroke="#cbd5e0" stroke-width="2" stroke-dasharray="5,5" fill="none"/>
+
+                            <!-- Ступень 2 -->
+                            <g transform="translate(310, 145)">
+                                <rect width="200" height="65" rx="10" fill="#94a3b8" stroke="#64748b" stroke-width="2"/>
+                                <text x="100" y="28" font-family="sans-serif" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">2. Контекст + Задача</text>
+                                <text x="100" y="48" font-family="sans-serif" font-size="11" fill="#e2e8f0" text-anchor="middle">Снижение неопределенности</text>
+                            </g>
+
+                            <!-- Пунктир 2-3 -->
+                            <path d="M 510 177 L 540 120" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,5" fill="none"/>
+
+                            <!-- Ступень 3 -->
+                            <g transform="translate(540, 50)">
+                                <rect width="230" height="85" rx="12" fill="#0070f3" stroke="#005bb5" stroke-width="2"/>
+                                <text x="115" y="30" font-family="sans-serif" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">3. Идеальный промпт</text>
+                                <text x="115" y="52" font-family="sans-serif" font-size="10" font-weight="bold" fill="#eef6ff" text-anchor="middle">РОЛЬ + КОНТЕКСТ + ЗАДАЧА</text>
+                                <text x="115" y="68" font-family="sans-serif" font-size="10" font-weight="bold" fill="#eef6ff" text-anchor="middle">+ ФОРМАТ + ОГРАНИЧЕНИЯ</text>
+                            </g>
+
+                            <g transform="translate(735, 35)">
+                                <circle cx="20" cy="20" r="22" fill="#fff" stroke="#0070f3" stroke-width="2"/>
+                                <text x="20" y="27" font-family="sans-serif" font-size="20" text-anchor="middle">🎯</text>
+                            </g>
+
+                            <text x="400" y="305" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0070f3" text-anchor="middle">Путь к предсказуемому результату через инженерный подход</text>
+                        </svg>
+                        <span class="figure-label">Рис 1. Эволюция промпта: от хаотичного запроса к полной структуре из 5 элементов.</span>
+                    </div>
+
+                    <li>
+                        <strong>Шаг 4: Итерация заголовков.</strong> Письмо готово, но нам нужна хорошая тема для email. Не создавая новый чат, напишите:
+                        <div class="prompt-part">
+                            <span class="formula-badge">Генерация вариантов</span>
+                            <div class="prompt-example">Сгенерируй 3 разных варианта темы для этого письма: один строгий, один нейтральный и один привлекающий внимание (чтобы письмо точно не потерялось).</div>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Отправить запрос</strong> и выбрать наиболее подходящий вариант темы.
+                    </li>
+                    <li>
+                        <strong>Шаг 5: Итерация форматирования.</strong> Управляем визуалом. Напишите:
+                        <div class="prompt-part">
+                            <span class="formula-badge">Работа с Markdown</span>
+                            <div class="prompt-example">Интегрируй выбранную строгую тему в текст письма. Кроме того, выдели жирным шрифтом дату (пятница) и название курсовой работы ("Инфляция"), чтобы преподаватель сразу обратил на них внимание.</div>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Оценить результат:</strong> обратите внимание, как нейросеть применяет разметку (символы **текст**) для выделения слов жирным.
+                    </li>
+                    <li>
+                        <strong>Шаг 6: Финальная стилистическая итерация.</strong> Сделаем текст более живым. Напишите:
+                        <div class="prompt-part">
+                            <span class="formula-badge">Уточнение тональности</span>
+                            <div class="prompt-example">Всё отлично, но давай сделаем текст чуть менее бюрократичным. Убери излишнюю канцелярщину и добавь в конце фразу о том, что я готов подойти на кафедру в любое удобное для него время, чтобы показать черновик работы.</div>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Отправить запрос</strong> и дождаться финальной генерации текста.
+                    </li>
+                    <li>
+                        <strong>Скопировать финальный ответ</strong> в документ под заголовком «Вариант 4 (Итог)».
+                    </li>
+                </ol>
+
+                <!-- Блок для оформления отчета (нумерация продолжается с 23) -->
+                <div class="submission-card">
+                    <h3>Требования к отчету</h3>
+                    <ol class="practice-steps" style="margin-bottom: 0; counter-reset: practice-counter 22;">
+                        <li>
+                            В конце вашего текстового документа, под всеми четырьмя вариантами текстов, напишите <strong>короткий самостоятельный вывод (3-4 предложения)</strong> о том, как структура промпта и использование микро-итераций повлияли на итоговое качество письма.
+                        </li>
+                        <li style="margin-bottom: 0;">
+                            <strong>Сохранить готовый документ</strong> с названием <code style="background: #fff; padding: 2px 6px; border-radius: 4px; color: #000; border: 1px solid #cbd5e0;">Lab2_Фамилия.docx</code> и отправить его на проверку преподавателю в соответствии с правилами оформления лабораторных работ.
+                        </li>
+                    </ol>
+                </div>
+            </section>
+        </article>
+    </main>
+</body>
+</html>

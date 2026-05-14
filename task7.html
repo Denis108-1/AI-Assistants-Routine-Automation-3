@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 7 | Сборка логики ReAct-агента в Make.com</title>
+    <style>
+        :root {
+            --accent: #0070f3;
+            --border: #eaeaea;
+            --text-main: #333;
+            --text-muted: #666;
+            --bg-light: #fdfdfd;
+            --success-bg: #f2fcf4;
+            --success-border: #38a169;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            background-color: #f9f9f9;
+            color: var(--text-main);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 260px;
+            background: #fff;
+            border-right: 1px solid var(--border);
+            height: 100vh;
+            position: fixed;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .logo-img {
+            max-width: 150px;
+            margin-bottom: 30px;
+        }
+
+        .nav-section {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin-bottom: 12px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Main Content Area */
+        .content {
+            margin-left: 260px;
+            padding: 40px 60px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .breadcrumb {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .main-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .lecture-section { margin-top: 40px; margin-bottom: 40px; line-height: 1.6; }
+        
+        .lecture-section h2 { 
+            font-size: 1.8rem; 
+            color: var(--accent); 
+            border-bottom: 2px solid var(--border); 
+            padding-bottom: 12px; 
+            margin-bottom: 20px; 
+        }
+
+        .part-title {
+            font-size: 1.4rem;
+            color: #2d3748;
+            margin: 35px 0 15px 0;
+            padding-left: 15px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .definition-card {
+            background: #eef6ff;
+            border-left: 4px solid var(--accent);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 4px;
+        }
+
+        .prompt-box {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            color: #444;
+            border-left: 4px solid #66a8ff;
+        }
+
+        .content-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 20px 0;
+            border: 1px solid #eee;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-style: italic;
+        }
+
+        .practice-steps {
+            counter-reset: practice-counter;
+            list-style: none;
+            padding: 0;
+        }
+
+        .practice-steps > li {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+        }
+
+        .practice-steps > li::before {
+            content: attr(value);
+            position: absolute;
+            left: 0;
+            top: -2px;
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .submission-card {
+            background: var(--success-bg);
+            border: 1px solid #c6f6d5;
+            border-left: 6px solid var(--success-border);
+            padding: 25px 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+
+        .submission-card h3 {
+            margin-top: 0;
+            color: #276749;
+            margin-bottom: 15px;
+        }
+
+        .note {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            background: #fff8e1;
+            padding: 10px 15px;
+            border-radius: 6px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <img src="Логотип.png" alt="Логотип" class="logo-img">
+        <nav>
+            <div class="nav-section">Курс: ИИ-Ассистенты</div>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="lecture4.html">Лекция 4</a></li>
+                <li><a href="task6.html">Лабораторная работа №6</a></li>
+                <li><a href="task7.html" class="active">Лабораторная работа №7</a></li>
+                <li><a href="task8.html">Лабораторная работа №8</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <header>
+            <span class="breadcrumb">Практика / Модуль 3 / Лабораторная №7</span>
+            <h1 class="main-title">Сборка логики ReAct-агента в Make.com</h1>
+        </header>
+
+        <section class="lecture-section">
+            <div class="definition-card">
+                <strong>Цель работы:</strong> Перенести спроектированную архитектуру автономного агента (из Лаб. №6) в реальную No-code среду Make.com. Настроить строгий JSON-вывод от LLM, маршрутизацию (Router) и симуляцию выполнения инструментов (Tools).
+            </div>
+
+            <h2>Введение</h2>
+            <p>
+                В прошлой работе мы поняли, как ИИ-агент мыслит и выбирает инструменты. Теперь мы заставим его делать это системно. 
+                В классическом Make.com сложно реализовать «бесконечный цикл», поэтому мы соберем один полный рабочий такт ReAct: 
+                <strong>получения запроса ➔ выбор инструмента (LLM) ➔ исполнение (Router) ➔ финальный ответ.</strong>
+            </p>
+
+            <h3 class="part-title">Часть 1. Триггер и Инициализация</h3>
+            <ul class="practice-steps">
+                <li value="1">Авторизуйтесь в Make.com и создайте новый сценарий (Create a new scenario).</li>
+                <li value="2">Добавьте модуль <strong>Custom Webhook</strong>. Создайте новый хук «ReAct Task Trigger».</li>
+                <li value="3">Скопируйте URL и отправьте тестовый запрос в браузере: <code>?task=Купить 50 мониторов Dell</code>.</li>
+            </ul>
+            <div class="note">Примечание: В рамках учебной задачи можно заменить Webhook на модуль <strong>Tools -> Set Variable</strong>.</div>
+            
+            <div class="content-image">
+                <img src="screenshots/make_webhook_setup.png" alt="[Ошибка загрузки]">
+            </div>
+
+            <h3 class="part-title">Часть 2. Мозг Агента (Настройка LLM)</h3>
+            <ul class="practice-steps">
+                <li value="4">Добавьте модуль <strong>OpenAI (ChatGPT)</strong>. Выберите <i>Create a Chat Completion</i>.</li>
+                <li value="5">В поле <strong>System Message</strong> вставьте инструкцию:</li>
+                <div class="prompt-box">
+                    "Ты — агент закупок. Твои инструменты: search_market(item), check_budget(total). Выбирай ОДИН инструмент. Выдавай ТОЛЬКО JSON: {"action": "имя", "params": {"ключ": "значение"}}."
+                </div>
+                <li value="6">Установите <strong>Response Format</strong>: <i>JSON Object</i>.</li>
+            </ul>
+            
+            <div class="content-image">
+                <img src="screenshots/openai_json_config.png" alt="[Ошибка загрузки]">
+            </div>
+
+            <h3 class="part-title">Часть 3. Парсинг и Маршрутизация</h3>
+            <ul class="practice-steps">
+                <li value="7">Добавьте модуль <strong>JSON -> Parse JSON</strong>. Передайте в него <code>Content</code> из OpenAI.</li>
+                <li value="8">Добавьте <strong>Router</strong> (зеленый значок) и создайте две параллельные ветки.</li>
+            </ul>
+
+            <div class="content-image">
+                <img src="screenshots/make_router_overview.png" alt="[Ошибка загрузки]">
+            </div>
+
+            <h3 class="part-title">Часть 4. Настройка инструментов (Action Tools)</h3>
+            <ul class="practice-steps">
+                <li value="9"><strong>Ветка 1 (search_market):</strong> В фильтре укажите <code>action</code> Equal to <code>search_market</code>.</li>
+                <li value="10"><strong>Ветка 2 (check_budget):</strong> В фильтре укажите <code>action</code> Equal to <code>check_budget</code>.</li>
+                <li value="11">В каждой ветке используйте <strong>Set Variable</strong> для записи ответа <code>Observation</code>.</li>
+            </ul>
+
+            <div class="content-image">
+                <img src="screenshots/router_filters_logic.png" alt="[Ошибка загрузки]">
+            </div>
+
+            <h3 class="part-title">Часть 5. Финальный ответ</h3>
+            <ul class="practice-steps">
+                <li value="12">В конец каждой ветки добавьте еще один модуль <strong>OpenAI</strong>.</li>
+                <li value="13">Используйте System Message: <i>"Сформулируй вежливый ответ на основе данных инструмента."</i></li>
+                <li value="14">Нажмите <strong>Run Once</strong> для тестирования всей цепочки.</li>
+            </ul>
+
+            <div class="submission-card">
+                <h3>Отчет по работе</h3>
+                <ul class="practice-steps" style="margin-bottom: 0;">
+                    <li value="1">Скриншот итогового сценария Make.com.</li>
+                    <li value="2">Скриншот настроек фильтра (роутера) с переменными.</li>
+                    <li value="3">Скриншот лога выполнения (Run Once).</li>
+                    <li value="4">Текст финального ответа от ИИ-агента.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

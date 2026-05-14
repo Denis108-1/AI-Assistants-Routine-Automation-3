@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест | Ввод значений</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --accent: #0070f3; --border: #eaeaea; --text-main: #333; --text-muted: #666;
+            --correct-bg: #f0fff4; --correct-border: #38a169; --correct-text: #22543d;
+            --wrong-bg: #fff5f5; --wrong-border: #e53e3e; --wrong-text: #742a2a;
+        }
+        .lecture-section { margin-top: 40px; margin-bottom: 40px; line-height: 1.6; }
+        .definition-card { background: #fdfdfd; border-left: 4px solid var(--accent); padding: 20px 25px; margin: 25px 0; border-radius: 4px; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+        .quiz-card { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 25px; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .quiz-question { font-size: 1.15rem; font-weight: 600; color: var(--text-main); margin-bottom: 20px; }
+        .score-banner { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); background: #fff; border: 2px solid var(--accent); border-radius: 30px; padding: 12px 30px; font-weight: bold; color: var(--accent); box-shadow: 0 8px 25px rgba(0, 112, 243, 0.25); z-index: 1000; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="index.html" class="logo">
+            <img src="Логотип.png" alt="Логотип курса" class="logo-img">
+        </a>
+        <nav>
+            <div class="nav-section">Курс лекций</div>
+            <ul>
+                <li><a href="index.html">О курсе</a></li>
+                <li><a href="lecture1.html">1. Введение в LLM</a></li>
+                <li><a href="lecture2.html">2. Промпт-инжиниринг</a></li>
+                <li><a href="lecture3.html">3. ИИ в анализе текстов</a></li>
+                <li><a href="lecture4.html">4. Визуальные и аудио-ассистенты</a></li>
+                <li><a href="lecture5.html">5. Безопасность данных</a></li>
+                <li><a href="lecture6.html">6. Автономные агенты</a></li>
+            </ul>
+            <div class="nav-section">Практика</div>
+            <ul>
+                <li><a href="task1.html">Лабораторная работа №1</a></li>
+                <li><a href="task2.html">Лабораторная работа №2</a></li>
+                <li><a href="task3.html">Лабораторная работа №3</a></li>
+                <li><a href="task4.html">Лабораторная работа №4</a></li>
+                <li><a href="task5.html">Лабораторная работа №5</a></li>
+                <li><a href="task6.html">Лабораторная работа №6</a></li>
+                <li><a href="task7.html">Лабораторная работа №7</a></li>
+                <li><a href="task8.html">Лабораторная работа №8</a></li>
+
+            </ul>
+            <div class="nav-section">Контрольные вопросы</div>
+            <ul>
+                <li><a href="test1.html">Одиночная выборка</a></li>
+                <li><a href="test2.html">Множественная выборка</a></li>
+                <li><a href="test3.html" class="active">Ввод значений</a></li>
+                <li><a href="test4.html">Упорядочивание</a></li>
+                <li><a href="test5.html">Сопоставление</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <h1 class="main-title">Тест: Ввод значения</h1>
+
+        <div class="quiz-section">
+            <div class="quiz-question">1. ... — это минимальный фрагмент текста (буква, слог или целое слово), на которые языковая модель разбивает информацию перед математической обработкой.</div>
+            
+            <div class="quiz-question">2. ... — это часть промпта, которая задает предысторию задачи, описывает целевую аудиторию и предоставляет необходимые вводные данные.</div>
+
+            <div class="quiz-question">3. ... — это процесс автоматического создания краткой версии текста, которая сохраняет ключевой смысл оригинала, но значительно уступает ему в объеме.</div>
+
+            <div class="quiz-question">4. ... — это процесс защиты данных, заключающийся в замене реальных имен, названий компаний и денежных сумм на абстрактные метки перед отправкой текста в публичную нейросеть.</div>
+
+            <div class="quiz-question">5. Промпт-... — это специфический класс атак, при котором во внешний документ внедряется скрытый текст, заставляющий ИИ выполнить вредоносную команду.</div>
+
+            <div class="quiz-question">6. Алгоритмическая ... — это явление, при котором ИИ генерирует фактологически ложную информацию, но подает её в крайне уверенном и логичном виде.</div>
+
+            <div class="quiz-question">7. ... — это элемент формулы идеального промпта, заставляющий нейросеть активировать специфическую терминологию и имитировать определенного специалиста.</div>
+
+            <div class="quiz-question">8. ... — это финальный этап работы с визуальной нейросетью, заключающийся в увеличении разрешения и детализации готового изображения.</div>
+            <div class="quiz-question">9. ... — это строго заданное системное условие (например, наступление определенного времени или получение письма), запускающее работу автономного ИИ-агента.</div>
+            
+            <div class="quiz-question">10. ... — это автоматизированный синтаксический анализ содержимого веб-страницы, который осуществляет браузерный ИИ-агент для визуального «распознавания» структуры сайта.</div>
+        </div>
+
+        <div class="quiz-key">
+            <strong>Ключ:</strong><br>
+            1-Токен, 2-Контекст, 3-Суммаризация, 4-Обезличивание, 5-инъекция, 6-галлюцинация, 7-Роль, 8-Масштабирование, 9-Триггер, 10-Парсинг
+        </div>
+    </main>
+</body>
+</html>

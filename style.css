@@ -1,0 +1,285 @@
+:root {
+    --bg-color: #ffffff;
+    --sidebar-bg: #f8f9fa;
+    --text-main: #1a1a1a;
+    --text-muted: #666666;
+    --accent: #0070f3; 
+    --border: #eaeaea;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text-main);
+    background: var(--bg-color);
+    line-height: 1.6;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    padding: 40px 24px;
+    position: fixed;
+}
+
+.logo {
+    display: block;
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 800;
+    font-size: 1.4rem;
+    margin-bottom: 30px;
+    letter-spacing: -0.5px;
+    transition: color 0.2s ease;
+}
+
+.logo-img {
+    max-width: 200px;   /* Уменьши это число, чтобы лого стало уже */
+    height: auto;
+    max-height: 60px;  /* Уменьши это число, чтобы лого стало ниже */
+    display: block;
+    transition: transform 0.3s ease; 
+}
+
+.logo:hover { color: var(--accent); }
+
+/* Ограничиваем размер картинки, чтобы она не сломала верстку сайдбара */
+.logo:hover .logo-img {
+    /* Легкое увеличение остается для интерактивности */
+    transform: scale(1.05); 
+    /* Свечение (drop-shadow) полностью удалено */
+}
+
+
+/* Добавляем легкое затухание при наведении вместо изменения цвета текста */
+.logo:hover .logo-img {
+    animation: logo-wave 0.5s ease-in-out infinite alternate;
+    animation-delay: 0.1s;
+}
+.nav-section {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #a0a0a0;
+    letter-spacing: 1.2px;
+    margin: 30px 0 15px;
+}
+
+nav ul { list-style: none; padding: 0; }
+nav ul li { margin-bottom: 10px; }
+nav a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: 0.2s;
+}
+nav a:hover, nav a.active { color: var(--accent); }
+
+/* Main Content Layout */
+.content {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    max-width: 1000px;
+    padding: 0 80px 80px;
+}
+
+.top-header {
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 60px;
+}
+
+.breadcrumb { color: var(--text-muted); font-size: 0.9rem; font-weight: 500; }
+
+/* ХУДОЖЕСТВЕННАЯ ТИПОГРАФИКА */
+h1 {
+    font-size: 3.2rem;
+    letter-spacing: -2px;
+    margin-bottom: 32px;
+    line-height: 1.1;
+    font-weight: 800;
+}
+
+.annotation p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-main);
+    margin-bottom: 24px;
+    font-weight: 400;
+    
+    text-align: justify;     /* Выравнивание по обеим сторонам */
+    hyphens: auto;           /* Автопереносы для исключения дыр в тексте */
+    text-justify: inter-word;
+    
+    max-width: 100%;         /* Текст теперь растягивается до краев сетки */
+}
+
+/* СЕТКА ЦЕЛЕЙ И ЗАДАЧ */
+.grid-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.card {
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: #ffffff;
+    transition: border-color 0.3s;
+}
+
+.card:hover { border-color: var(--accent); }
+
+.card h3 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+/* ОБНОВЛЕННОЕ СОДЕРЖАНИЕ ПРОГРАММЫ (Исправлено) */
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 60px 0 30px;
+}
+
+.lesson-list {
+    border-top: 1px solid #eee;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lesson-item-wrapper {
+    display: flex;
+    align-items: flex-start;
+    padding: 25px 0;
+    border-bottom: 1px solid #eee;
+    transition: background 0.2s;
+    cursor: pointer; /* Делаем курсор "ручкой" при наведении на весь блок */
+    position: relative; /* Для корректного позиционирования вложенных элементов */
+    text-decoration: none;
+}
+
+.lesson-item-wrapper:hover {
+    background: #fafafa;
+}
+
+.lesson-number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #e0e0e0;
+    margin-right: 30px;
+    line-height: 0.9; /* Выравнивание цифры по верху текста */
+    flex-shrink: 0;
+}
+
+.lesson-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px; /* ТОТ САМЫЙ МИНИМАЛЬНЫЙ ОТСТУП между строк */
+}
+
+.lesson-link {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    text-decoration: none;
+    line-height: 1.2;
+    transition: color 0.2s;
+}
+
+/* Эффект ховера на заголовок при наведении на всю область */
+.lesson-item-wrapper:hover .lesson-link {
+    color: var(--accent);
+}
+
+.lesson-desc {
+    font-size: 1rem;
+    color: var(--text-main);
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* КНОПКА С АНИМАЦИЕЙ */
+.btn-test {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 99px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0, 112, 243, 0.25);
+}
+
+.btn-test:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 112, 243, 0.4);
+    background: #0062d6;
+}
+
+/* Стили для страницы лекции */
+.lecture-article h3 {
+    margin-top: 40px;
+    font-size: 1.8rem;
+    color: var(--text-main);
+}
+
+.styled-list {
+    margin: 20px 0;
+    padding-left: 20px;
+}
+
+.styled-list li {
+    margin-bottom: 15px;
+    color: var(--text-muted);
+}
+
+.warning-card {
+    background: #fff5f5 !important;
+    border-color: #feb2b2 !important;
+    margin-top: 40px;
+    padding: 35px; /* Добавлен внутренний отступ для карточки */
+}
+
+.warning-card h4 {
+    margin: 0;
+    color: #c53030;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.warning-card p {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    color: #742a2a;
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 1000px;         /* Можно чуть увеличить ширину для такого формата */
+    aspect-ratio: 30 / 9;      /* Устанавливаем соотношение сторон */
+    object-fit: cover;         /* Магия: обрезает края, чтобы картинка не растягивалась */
+    object-position: center;   /* Центрируем содержимое при обрезке */
+    
+    display: block;
+    margin: 20px 0 40px;
+    border-radius: 20px;       /* Твои закругленные края */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}

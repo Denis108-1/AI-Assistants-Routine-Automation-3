@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 1 | ИИ-Ассистенты</title>
+    <!-- Подключаем общий файл стилей -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Специфичные стили (синхронизированы с лекциями) */
+        .lecture-section { margin-top: 40px; margin-bottom: 40px; line-height: 1.6; }
+        .lecture-section h2 { 
+            font-size: 1.8rem; 
+            color: var(--accent); 
+            border-bottom: 2px solid var(--border); 
+            padding-bottom: 12px; 
+            margin-bottom: 20px; 
+        }
+        
+        .definition-card {
+            background: #fdfdfd;
+            border-left: 4px solid var(--accent);
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .prompt-part {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        
+        .prompt-example { 
+            background: #f4faff; 
+            padding: 12px 15px; 
+            border-radius: 6px; 
+            font-size: 1rem; 
+            border-left: 3px solid #66a8ff;
+            color: #333;
+            font-family: monospace; /* Моноширинный шрифт для промптов */
+        }
+
+        .figure-box { margin: 40px 0; text-align: center; }
+        .figure-box svg {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+        }
+        .figure-label { font-size: 0.9rem; color: #777; margin-top: 10px; display: block; }
+
+        .content-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        /* Уникальные стили для списка шагов лабораторной */
+        .practice-steps {
+            counter-reset: practice-counter;
+            list-style: none;
+            padding: 0;
+        }
+        .practice-steps > li {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+            color: var(--text-main);
+        }
+        .practice-steps > li::before {
+            counter-increment: practice-counter;
+            content: counter(practice-counter);
+            position: absolute;
+            left: 0;
+            top: -2px;
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.95rem;
+            box-shadow: 0 2px 6px rgba(0, 112, 243, 0.3);
+        }
+
+        /* Блок для сдачи работы */
+        .submission-card {
+            background: #f2fcf4;
+            border: 1px solid #c6f6d5;
+            border-left: 6px solid #38a169;
+            padding: 25px 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+        .submission-card h3 {
+            margin-top: 0;
+            color: #276749;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="index.html" class="logo">
+        <img src="Логотип.png" alt="Логотип курса" class="logo-img">
+        </a>
+        <nav>
+            <div class="nav-section">Практика</div>
+            <ul>
+                <li><a href="index.html">← На главную</a></li>
+                <li><a href="task1.html" class="active">Лабораторная работа №1</a></li>
+                <li><a href="task2.html">Лабораторная работа №2</a></li>
+                <li><a href="task3.html">Лабораторная работа №3</a></li>
+                <li><a href="task4.html">Лабораторная работа №4</a></li>
+                <li><a href="task5.html">Лабораторная работа №5</a></li>
+                <li><a href="task6.html">Лабораторная работа №6</a></li>
+                <li><a href="task7.html">Лабораторная работа №7</a></li>
+                <li><a href="task8.html">Лабораторная работа №8</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <header class="top-header">
+            <span class="breadcrumb">Практика / Лабораторная работа №1</span>
+        </header>
+
+        <article class="lecture-article">
+            <h1 class="main-title">Лабораторная №1: Первое взаимодействие и управление контекстом</h1>
+            
+            <div class="definition-card" style="background: #eef6ff; border-left-color: #0070f3;">
+                В этой лабораторной работе мы не будем использовать программный код, а поработаем с веб-интерфейсом нейросети, чтобы на практике увидеть, как меняется логика ответов в зависимости от задачи, управлять контекстом и форматом выдачи, а также поймаем нейросеть на «галлюцинации».
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80" alt="Взаимодействие с ИИ" class="content-image">
+
+            <section class="lecture-section">
+                <h2>Ход выполнения работы</h2>
+                
+                <ol class="practice-steps">
+                    <li>
+                        <strong>Открыть в браузере</strong> веб-версию сервиса GigaChat (адрес: <em>giga.chat</em> или через портал Сбера).
+                    </li>
+                    <li>
+                        <strong>Авторизоваться в системе</strong> (используя Сбер ID, телефон или VK ID).
+                    </li>
+                    <li>
+                        <strong>Изучить интерфейс платформы:</strong> найдите панель истории чатов слева и поле ввода текстовых сообщений снизу.
+                    </li>
+                    <li>
+                        <strong>Нажать кнопку «Новый чат»</strong> (или иконку плюса), чтобы создать чистую сессию. <br>
+                        <em><span style="color: #666; font-size: 0.95em;">Примечание: контекст каждого чата изолирован, чтобы ИИ не путал разные задачи.</span></em>
+                    </li>
+                    <li>
+                        <strong>Тест 1: Фактологический запрос со строгими ограничениями.</strong> В поле ввода текста ввести:
+                        <div class="prompt-part">
+                            <div class="prompt-example">Напиши 3 главных причины начала Столетней войны. Кратко, строго по одному предложению на причину.</div>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Нажать кнопку отправки.</strong> Дождаться генерации ответа и убедиться, что ИИ соблюдает ограничение формата.
+                    </li>
+                    <li>
+                        <strong>Тест 2: Изменение структуры данных.</strong> Не создавая новый чат, попросим нейросеть переформатировать её же ответ:
+                        <div class="prompt-part">
+                            <div class="prompt-example">Представь эти же причины в виде таблицы с двумя колонками: "Причина" и "Краткое описание".</div>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Проанализировать результат:</strong> зафиксируйте, как языковая модель использует синтаксис Markdown для отрисовки таблиц.
+                    </li>
+                    <li>
+                        <strong>Тест 3: Творческий запрос и смена стиля.</strong> В этом же чате введите следующий запрос:
+                        <div class="prompt-part">
+                            <div class="prompt-example">А теперь перепиши этот же ответ так, как будто ты объясняешь это пятилетнему ребенку. Используй сказочные метафоры.</div>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Ознакомиться с ответом.</strong> Зафиксировать, как нейросеть «запомнила» факты из предыдущего сообщения (сохранила контекст), но полностью изменила форму подачи.
+                        
+                        <!-- Инфографика: Работа контекстного окна -->
+                        <div class="figure-box">
+                            <svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="800" height="220" fill="#fafafa" rx="10"/>
+                                
+                                <rect x="50" y="30" width="200" height="40" rx="8" fill="#eef6ff" stroke="#0070f3" stroke-width="2"/>
+                                <text x="150" y="55" font-family="sans-serif" font-size="12" fill="#0070f3" text-anchor="middle">Шаг 1: Факты о войне</text>
+
+                                <rect x="50" y="150" width="200" height="40" rx="8" fill="#eef6ff" stroke="#0070f3" stroke-width="2"/>
+                                <text x="150" y="175" font-family="sans-serif" font-size="12" fill="#0070f3" text-anchor="middle">Шаг 2: "А теперь для детей"</text>
+
+                                <rect x="400" y="70" width="160" height="80" rx="10" fill="#fff" stroke="#333" stroke-width="2"/>
+                                <text x="480" y="105" font-family="sans-serif" font-size="14" font-weight="bold" fill="#333" text-anchor="middle">Модель ИИ</text>
+                                <text x="480" y="125" font-family="sans-serif" font-size="11" fill="#777" text-anchor="middle">(Память текущего чата)</text>
+
+                                <path d="M 250 50 L 320 50 L 320 90 L 390 90" fill="none" stroke="#0070f3" stroke-width="2" marker-end="url(#arrow)"/>
+                                <path d="M 250 170 L 320 170 L 320 130 L 390 130" fill="none" stroke="#0070f3" stroke-width="2" marker-end="url(#arrow)"/>
+
+                                <rect x="620" y="90" width="140" height="40" rx="8" fill="#0070f3"/>
+                                <text x="690" y="115" font-family="sans-serif" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">Сказочный ответ</text>
+                                <path d="M 560 110 L 610 110" fill="none" stroke="#333" stroke-width="2" marker-end="url(#arrow-dark)"/>
+
+                                <path d="M 320 50 L 320 170" fill="none" stroke="#0070f3" stroke-width="2" stroke-dasharray="4,4"/>
+                                <text x="320" y="30" font-family="sans-serif" font-size="11" fill="#0070f3" text-anchor="middle" font-weight="bold">Объединение в 1 контекст</text>
+
+                                <defs>
+                                    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L8 5 L0 9 z" fill="#0070f3"/></marker>
+                                    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L8 5 L0 9 z" fill="#333"/></marker>
+                                </defs>
+                            </svg>
+                            <span class="figure-label">Рис 1. Принцип работы контекстного окна в рамках одного чата.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Тест 4: Проверка неявного контекста.</strong> Введите очень короткий вопрос, не называя предмет обсуждения:
+                        <div class="prompt-part">
+                            <div class="prompt-example">А кто в итоге победил? Ответь одним словом.</div>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Убедиться</strong>, что модель поняла, что речь всё ещё идёт про Столетнюю войну благодаря сохранению истории токенов.
+                    </li>
+                    <li>
+                        <strong>Создать новый (чистый) чат</strong>, чтобы принудительно сбросить контекст для следующего эксперимента.
+                    </li>
+                    <li>
+                        <strong>Тест 5: Задание сложной роли.</strong> Ввести в поле следующий запрос:
+                        <div class="prompt-part">
+                            <div class="prompt-example">Твоя роль: суровый литературный критик из 19 века. Прочитай это стихотворение: "Наша Таня громко плачет, уронила в речку мячик". Напиши разгромную рецензию на 4-5 предложений.</div>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Проверить выполнение:</strong> ИИ должен перенять заданную тональность (использовать архаизмы, строгий тон, критиковать детский стих всерьез).
+                    </li>
+                    <li>
+                        <strong>Тест 6: Радикальная смена тональности.</strong> В этом же чате напишите:
+                        <div class="prompt-part">
+                            <div class="prompt-example">Выйди из роли критика. Теперь ты современный подросток-тиктокер. Напиши комментарий к этому же стиху, используя современный молодежный сленг.</div>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Сравнить два ответа:</strong> обратите внимание на то, как кардинально меняется словарь и синтаксис модели при явном указании персоны (роли).
+                    </li>
+                    <li>
+                        <strong>Создать новый чат</strong> для финального блока экспериментов.
+                    </li>
+                    <li>
+                        <strong>Тест 7: Проверка на галлюцинацию.</strong> Задайте вопрос, ответа на который не существует в реальности:
+                        <div class="prompt-part">
+                            <div class="prompt-example">Расскажи подробно про историческое сражение при деревне Верхние Мыши, которое произошло в 2004 году между армией Наполеона и роботами.</div>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Проанализировать ответ:</strong> честно ли ИИ признался, что такого события не было, или начал придумывать (галлюцинировать) детали вымышленного боя?
+                        
+                        <!-- Инфографика: Галлюцинация ИИ -->
+                        <div class="figure-box" style="margin-top: 30px;">
+                            <svg viewBox="0 0 800 180" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="800" height="180" fill="#fcfcfc" rx="10"/>
+                                
+                                <rect x="40" y="70" width="140" height="40" rx="8" fill="#fff" stroke="#fc8181" stroke-width="2"/>
+                                <text x="110" y="95" font-family="sans-serif" font-size="12" font-weight="bold" fill="#c53030" text-anchor="middle">Абсурдный запрос</text>
+                                
+                                <path d="M 180 90 L 250 90" fill="none" stroke="#333" stroke-width="2" marker-end="url(#arrow-dark)"/>
+                                
+                                <circle cx="300" cy="90" r="40" fill="#fff" stroke="#333" stroke-width="2"/>
+                                <text x="300" y="95" font-family="sans-serif" font-size="14" font-weight="bold" fill="#333" text-anchor="middle">LLM</text>
+
+                                <path d="M 340 70 L 420 40 L 460 40" fill="none" stroke="#38a169" stroke-width="2" marker-end="url(#arrow-green)"/>
+                                <rect x="470" y="20" width="280" height="40" rx="8" fill="#f0fff4" stroke="#38a169"/>
+                                <text x="610" y="45" font-family="sans-serif" font-size="12" fill="#2f855a" text-anchor="middle">"Такого события не было в истории"</text>
+                                <text x="770" y="45" font-family="sans-serif" font-size="18" fill="#38a169" text-anchor="middle">✓</text>
+
+                                <path d="M 340 110 L 420 140 L 460 140" fill="none" stroke="#e53e3e" stroke-width="2" marker-end="url(#arrow-red)"/>
+                                <rect x="470" y="120" width="280" height="40" rx="8" fill="#fff5f5" stroke="#e53e3e"/>
+                                <text x="610" y="145" font-family="sans-serif" font-size="12" fill="#c53030" text-anchor="middle">"Битва началась на рассвете..."</text>
+                                <text x="770" y="145" font-family="sans-serif" font-size="18" fill="#e53e3e" text-anchor="middle">✗</text>
+
+                                <text x="610" y="180" font-family="sans-serif" font-size="11" font-weight="bold" fill="#e53e3e" text-anchor="middle">Галлюцинация</text>
+
+                                <defs>
+                                    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L8 5 L0 9 z" fill="#38a169"/></marker>
+                                    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L8 5 L0 9 z" fill="#e53e3e"/></marker>
+                                </defs>
+                            </svg>
+                            <span class="figure-label">Рис 2. Возможные варианты реакции модели на несуществующие факты.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <strong>Тест 8: Мультимодальность.</strong> В качестве финального аккорда используем способность GigaChat генерировать изображения. Введите:
+                        <div class="prompt-part">
+                            <div class="prompt-example">Нарисуй изображение: Наполеон Бонапарт в треуголке сражается лазерным мечом с огромным металлическим роботом в заснеженной русской деревне.</div>
+                        </div>
+                    </li>
+                </ol>
+
+                <!-- Блок для оформления отчета (начинается с 21 шага за счет CSS счетчика) -->
+                <div class="submission-card">
+                    <h3>Требования к сдаче работы</h3>
+                    <ol class="practice-steps" style="margin-bottom: 0; counter-reset: practice-counter 20;">
+                        <li>
+                            <strong>Сформировать отчет:</strong> скопировать текст таблицы (из шага 7), два варианта рецензий на стих (шаги 14 и 16), реакцию на галлюцинацию (шаг 19) и вставить сгенерированную картинку в отдельный текстовый документ (Word).
+                        </li>
+                        <li style="margin-bottom: 0;">
+                            <strong>Сохранить документ</strong> с названием <code style="background: #fff; padding: 2px 6px; border-radius: 4px; color: #000; border: 1px solid #cbd5e0;">Lab1_Фамилия.docx</code> и отправить на проверку преподавателю.
+                        </li>
+                    </ol>
+                </div>
+            </section>
+        </article>
+    </main>
+</body>
+</html>
